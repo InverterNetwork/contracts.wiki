@@ -1,4 +1,4 @@
-File: [ListAuthorizer.sol](../../src/modules/governance/ListAuthorizer.sol)
+File: [ListAuthorizer.sol]( )
 
 ## Things to know
 
