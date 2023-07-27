@@ -1,4 +1,4 @@
-File: [SimplePaymentProcessor.sol](../../src/modules/SimplePaymentProcessor.sol)
+File: [SimplePaymentProcessor.sol](.[./../src/modules/SimplePaymentProcessor.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/paymentProcessor/SimplePaymentProcessor.sol))
 
 ## Things to know
 
@@ -31,7 +31,7 @@ Returns the IERC20 token the payment processor can process.
 function processPayments(IPaymentClient client) external;
 ```
 
-Processes all payments from an `{IPaymentClient}` instance. It's up to the the implementation to keep up with what has been paid out or not.
+Processes all payments from an `{IPaymentClient}` instance. It's up to the implementation to keep up with what has been paid out or not.
 
 > NOTE: From the perspective of `IPaymentClient`, the orders are fulfilled as soon as the `collectPaymentOrders` function is called. The responsibility to actually send the tokens lies then with the `IPaymentProcessor`, and should be done in exactly this function - `processPayments`.
 
