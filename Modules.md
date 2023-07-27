@@ -2,15 +2,15 @@ This contains documentation about contracts related to the modules.
 
 ## Contents
 
-- **[Module](Module.md)**
+- **[Module](https://github.com/InverterNetwork/inverter-contracts/wiki/Module)**
   - The base contract for modules
-- **[MilestoneManager](MilestoneManager.md)**
+- **[MilestoneManager](https://github.com/InverterNetwork/inverter-contracts/wiki/MilestoneManager)**
   - A module to manage milestones for a proposal
-- **[PaymentClient](PaymentClient.md)**
+- **[PaymentClient](https://github.com/InverterNetwork/inverter-contracts/wiki/PaymentClient)**
   - A mixin that enables modules to create payment orders that are processable by the `IPaymentProcessor`
-- **[SimplePaymentProcessor](SimplePaymentProcessor.md)**
+- **[SimplePaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/SimplePaymentProcessor)**
   - A module to process payment orders from other modules
-- **[SingleVoteGovernance](SingleVoteGovernance.md)**
+- **[SingleVoteGovernance](https://github.com/InverterNetwork/inverter-contracts/wiki/SingleVoteGovernance)**
   - An implementation of a governance module with a single vote system
-- **[ListAuthorizer](ListAuthorizer.md)**
+- **[ListAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/ListAuthorizer)**
   - An implementation of a governance module with authorized addresses
