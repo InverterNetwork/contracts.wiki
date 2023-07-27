@@ -14,6 +14,8 @@ File: [Proposal.sol](../../src/proposal/Proposal.sol)
 
 1. Modifier to guarantee function is only callable by authorized address.
 
+<br>
+
 **2. onlyAuthorizedOrManager**
 
 1. Modifier to guarantee function is only callable by authorized addresses.
@@ -26,6 +28,8 @@ File: [Proposal.sol](../../src/proposal/Proposal.sol)
 `function version() external pure returns (string memory)`
 
 Returns the version of the proposal instance.
+
+<br>
 
 **2. manager**
 
@@ -53,6 +57,8 @@ function init( uint proposalId_, address manager_, IERC20 token_, address[] call
 4. `address[] modules` -> Array of addresses of modules which will be used in the proposal being created
 5. `IAuthorizer authorizer_` -> `IAuthorizer` instance of the authorizer module which will be used for access control in the Proposal being created
 6. `IPaymentProcessor paymentProcessor_` -> `IPaymentProcessor` instance of the payment processor module which will be used to handle all aspects of payments in the proposal being created.
+
+<br>
 
 **2. executeTx**
 
