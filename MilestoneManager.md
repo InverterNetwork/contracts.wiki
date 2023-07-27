@@ -25,29 +25,43 @@ File: [MilestoneManager.sol](../../src/modules/MilestoneManager.sol)
 
 Modifier to ensure that the `msg.sender` is a valid contributor or not.
 
+<br>
+
 **2. validDuration(uint duration)**
 
 Modifier to ensure that the duration is non-zero.
+
+<br>
 
 **3. validBudget(uint budget)**
 
 This is a skeleton modifier and does not implement any checks. Added for ease of implementation for future contraints regarding the budget field.
 
+<br>
+
 **4. validTitle(string memory title\_)**
 
 Modifier to ensure that the `title_` string is non-empty.
+
+<br>
 
 **5. validDetails(string memory details)**
 
 Modifier to ensure that the `details` string is non-empty.
 
+<br>
+
 **6. validSubmissionData(bytes calldata submissionData)**
 
 Modifier to ensure that the `submissionData` is non-empty
 
+<br>
+
 **7. validId(uint id)**
 
 Modifier to ensure that the given `id` is valid and not already taken up.
+
+<br>
 
 **8. onlyConsecutiveMilestones(uint prevId, uint id)**
 
@@ -71,6 +85,8 @@ This function returns the milestone instance with id `id`. Function reverts in c
 
 1. Milestone with id `id`.
 
+<br>
+
 **2. listMilestoneIds**
 
 ```solidity
@@ -82,6 +98,8 @@ This function returns total list of milestone ids. The list is in ascending orde
 **Return Data**
 
 1. List of milestone ids.
+
+<br>
 
 **3. getActiveMilestoneId**
 
@@ -95,6 +113,8 @@ This function returns the current active milestone's id. It will revert in case 
 
 Current active milestone id.
 
+<br>
+
 **4. hasActiveMilestone**
 
 ```solidity
@@ -105,7 +125,9 @@ This function returns whether there exists a current active milestone.
 
 **Return Data**
 
-True if current active milestone exists, false otherwise.
+True if the current active milestone exists, false otherwise.
+
+<br>
 
 **5. isNextMilestoneActivatable**
 
@@ -117,7 +139,9 @@ This function returns whether the next milestone is activatable.
 
 **Return Data**
 
-True if next milestone activatable, false otherwise.
+True if the next milestone is activatable, false otherwise.
+
+<br>
 
 **6. isExisitingMilestoneId**
 
@@ -125,11 +149,13 @@ True if next milestone activatable, false otherwise.
 function isExistingMilestoneId(uint id) external view returns (bool);
 ```
 
-This function returns whether milestone with id `id` exists.
+This function returns whether a milestone with id `id` exists.
 
 **Return Data**
 
 True if milestone with id `id` exists, false otherwise.
+
+<br>
 
 **7. getPreviousMilestoneId**
 
@@ -169,6 +195,8 @@ This function adds a new milestone and is only callable by authorized addresses.
 
 The newly added milestone's id.
 
+<br>
+
 **2. removeMilestone**
 
 ```solidity
@@ -182,6 +210,8 @@ This function removes a milestone. Only callable by authorized addresses and rev
 `uint prevId` -> The previous milestone's id in the milestone list
 `uint id` -> The milestone's id to remove.
 
+<br>
+
 **3. startNextMilestone**
 
 ```solidity
@@ -189,6 +219,8 @@ function startNextMilestone() external;
 ```
 
 The function starts the next milestones and creates the payment orders to pay contributors. It reverts if next milestone is not activatable or proposal's contributor list is empty or in case the token amount to pay the contributors can not be fetched from the proposal. Only callable by authorized addresses.
+
+<br>
 
 **4. updateMilestone**
 
@@ -207,6 +239,8 @@ This function updates a milestone's informations. Only callable by authorized ad
 3. `uint budget` -> The budget for the milestone.
 4. `string details` -> The milestone's details.
 
+<br>
+
 **5. submitMilestone**
 
 ```solidity
@@ -220,6 +254,8 @@ This function submits a milestone. Only callable by addresses holding the contri
 1. `uint id` -> The milestone's id.
 2. `bytes submissionData` -> Represents the data that is accompanied when a milestone is submitted. A Milestone is interpreted as being submitted when the submissionData bytes array is not empty. Note that only accounts holding the `{CONTRIBUTOR_ROLE()}` can set submittedData and therefore submit milestones.
 
+<br>
+
 **6. completeMilestone**
 
 ```solidity
@@ -231,6 +267,8 @@ This function helps complete a milestone. Only callable by authorized addresses.
 **Parameters**
 
 1. `uint id` -> The milestone's id.
+
+<br>
 
 **7. declineMilestone**
 
@@ -245,6 +283,8 @@ This function is used to decline a submitted milestone. Only callable by authori
 **Parameters**
 
 1. `uint id` -> The milestone's id.
+
+<br>
 
 **8. updateMilestoneUpdateTimelock**
 
