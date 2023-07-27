@@ -14,6 +14,8 @@ File: [SingleVoteGovernance.sol](../../src/modules/governance/SingleVoteGovernor
 
 This modifier ensures that the `msg.sender` is the same as the `SingleVoteGovernor` contract (`address(this)`).
 
+<br>
+
 **2. onlyVoter**
 
 This modifier ensures that the `msg.sender` is an authorised voter (member of the mapping `isVoter`).
@@ -37,6 +39,8 @@ This function checks whether the address `who` is authorized or not.
 1. `bool` -> True if address `who` is `authorized()`, false otherwise.
 
 > NOTE: The governance contract (`SingleVoteGovernance.sol`) itself is only authorized.
+
+<br>
 
 **2. getReceipt**
 
@@ -80,6 +84,8 @@ struct Motion {
 
 1. Receipt -> A `Receipt` of the address `voter` from the `Motion` with id `_ID`.
 
+<br>
+
 **3. MAX_DURATION_DURATION**
 
 ```solidity
@@ -89,6 +95,8 @@ function MAX_VOTING_DURATION() external view returns (unit);
 **Return Data**
 
 1. `uint` -> The maximum duration for voting, which is currently hardcoded to `2 weeks`.
+
+<br>
 
 **4. MIN_VOTING_DURATION**
 
@@ -116,6 +124,8 @@ This function initializes the module and then sets the `quorum`, list of voters 
 2. `Metadata metadata` -> The module's metadata.
 3. `bytes configData` -> Encrypted data which contains list of voters, the required quorum, and the voting duration.
 
+<br>
+
 **2. setQuorum**
 
 ```solidity
@@ -129,6 +139,8 @@ This function can only be called by the `SingleVoteGovernance` contract and it s
 1. `uint newQuorum` -> The new value of the `quorum`.
 
 > NOTE: 0 is a valid quorum value
+
+<br>
 
 **3. setVotingDuration**
 
@@ -144,6 +156,8 @@ This function can only be called by the `SingleVoteGovernance` contract and it s
 
 > NOTE: The `newVoteDuration` must be between the `MIN_VOTING_DURATION` and `MAX_VOTING_DURATION`.
 
+<br>
+
 **4. addVoter**
 
 ```solidity
@@ -156,6 +170,8 @@ This function is used to add address `who` as a voter in case they are not alrea
 
 1. `address who` -> The address of the voter to add to the voting list.
 
+<br>
+
 **5. removeVoter**
 
 ```solidity
@@ -167,6 +183,8 @@ Callable only by the `SingleVoteGovernance` contract and used to remove the addr
 **Parameter(s)**
 
 1. `address who` -> The address of the voter to remove from the voting list.
+
+<br>
 
 **6. transferVotingRights**
 
@@ -181,6 +199,8 @@ This function can only be called by a valid voter and used to transfer the votin
 1. `address to` -> The address to whom you want to transfer your voting rights to.
 
 > NOTE: You cannot transfer your voting rights to `address(0)`
+
+<br>
 
 **7. createMotion**
 
@@ -199,6 +219,8 @@ This function is used to create a new `Motion` with the given `target` address a
 
 1. `uint` -> ID of the new `Motion` that was created.
 
+<br>
+
 **8. castVote**
 
 ```solidity
@@ -214,6 +236,8 @@ This function is used to cast vote (support) to a `Motion` with ID `motionId`. T
 
 1. `uint motionId` -> The ID of the `Motion` where you want to cast vote
 2. `uint8 support` -> Vote in support, against or abstain.
+
+<br>
 
 **9. executeMotion**
 
