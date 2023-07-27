@@ -4,10 +4,10 @@
 - [Proposal](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposal)
 - [ModuleManager](https://github.com/InverterNetwork/inverter-contracts/wiki/ModuleManager)
 - [FundingVault](https://github.com/InverterNetwork/inverter-contracts/wiki/FundingVault)
-# Modules
-- Module
-- PaymentClient
-- SimplePaymentProcessor
-- MilestoneManager
-- SingleVoteGovernance
-- ListAuthorizer
+# [Modules](https://github.com/InverterNetwork/inverter-contracts/wiki/Modules)
+- [Module](https://github.com/InverterNetwork/inverter-contracts/wiki/Module)
+- [PaymentClient](https://github.com/InverterNetwork/inverter-contracts/wiki/PaymentClient)
+- [SimplePaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/SimplePaymentProcessor)
+- [MilestoneManager](https://github.com/InverterNetwork/inverter-contracts/wiki/MilestoneManager)
+- [SingleVoteGovernance](https://github.com/InverterNetwork/inverter-contracts/wiki/SingleVoteGovernance)
+- [ListAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/ListAuthorizer)
