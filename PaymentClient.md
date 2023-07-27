@@ -10,9 +10,13 @@ File: [PaymentClient.sol](../../src/modules/mixins/PaymentClient.sol)
 
 Modifier to ensure that the `recipient` is valid and is neither `address(0)` nor `address(PaymentClientContract)`.
 
+<br>
+
 **2. validAmount(uint amount)**
 
 Modifier to ensure that the `amount` is non-zero.
+
+<br>
 
 **3. validDueTo(uint dueTo)**
 
@@ -31,6 +35,8 @@ This function returns total outstanding token payment amount.
 **Return Data**
 
 1. total outstanding token payment amount.
+
+<br>
 
 **2. paymentOrders**
 
