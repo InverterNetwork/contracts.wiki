@@ -2,8 +2,8 @@
 - [Introduction](https://github.com/InverterNetwork/inverter-contracts/wiki)
 # [Proposals](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposals)
 - [Proposal](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposal)
-- ModuleManager
-- FundingVault
+- [ModuleManager](https://github.com/InverterNetwork/inverter-contracts/wiki/ModuleManager)
+- [FundingVault](https://github.com/InverterNetwork/inverter-contracts/wiki/FundingVault)
 # Modules
 - Module
 - PaymentClient
