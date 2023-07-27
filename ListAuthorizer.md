@@ -28,10 +28,9 @@ This function returns whether an address is authorized to facilitate the current
 
 1. Whether address `_who` is authorized to carry out the given transaction or not
 
-<br><br>
+<br>
 
 **2. getAmountAuthorized**
-
 
 ```solidity
 function getAmountAuthorized() public view returns (unit)
@@ -57,7 +56,7 @@ This function adds a new address to the list of authorized addresses.
 
 1. `address _who` -> The address to add to the list of authorized addresses.
 
-<br><br>
+<br>
 
 **2. __ListAuthorizer_removeFromAuthorized**
 
@@ -71,7 +70,8 @@ This function removes an address from the list of authorized addresses.
 
 1. `address _who` -> The address to remove from the list of authorized addresses.
 
-<br><br>
+<br>
+
 **3. removeFromAuthorized**
 
 ```solidity
@@ -83,6 +83,8 @@ This function removes an address from the list of authorized addresses.
 **Parameters**
 
 1. `address _who` -> The address to remove from the list of authorized addresses.
+
+<br>
 
 **4. __ListAuthorizer_transferAuthorization**
 
@@ -97,7 +99,7 @@ This function transfers authorization from the calling address to a new one.
 1. `address _from` -> The address to transfer the authorization from
 2. `address _to` -> The address to transfer the authorization to
 
-<br><br>
+<br>
 
 **5. transferAuthorization**
 
@@ -111,7 +113,7 @@ This function transfers authorization from the calling address to a new one.
 
 1. `address _who` -> The address to transfer the authorization to
 
-<br><br>
+<br>
 
 **6. initialize**
 
