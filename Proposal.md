@@ -1,4 +1,4 @@
-File: [Proposal.sol](../../src/proposal/Proposal.sol)
+File: [Proposal.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/Proposal.sol)
 
 ## Things to know
 
