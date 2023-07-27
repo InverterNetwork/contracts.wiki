@@ -1,4 +1,4 @@
-File: [ModuleManager.sol](../../src/proposal/base/ModuleManager.sol)
+File: [ModuleManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/base/ModuleManager.sol)
 
 ## Things to know
 
