@@ -5,9 +5,9 @@ This wiki contains the documentation of the **Inverter Network** smart contracts
 ## Contents
 
 - **[Proposal](Proposal/README.md)**
-  - [FundingVault](Proposal/FundingVault.md)
-  - [ModuleManager](Proposal/ModuleManager.md)
   - [Proposal](Proposal/Proposal.md)
+  - [ModuleManager](Proposal/ModuleManager.md)
+  - [FundingVault](Proposal/FundingVault.md)
 - **[Modules](Modules/README.md)**
   - [Module](Modules/Module.md)
   - [PaymentClient](Modules/PaymentClient.md)
