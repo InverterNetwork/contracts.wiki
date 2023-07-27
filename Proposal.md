@@ -2,7 +2,7 @@ File: [Proposal.sol](https://github.com/InverterNetwork/inverter-contracts/blob/
 
 ## Things to know
 
-1. **Subject to change, based on the usage of the FundingVault:** A proposal is composed of a funding mechanism ([FundingManager.sol](../../src/proposal/base/FundingManager.sol)) and a set of modules ([ModuleManager.sol](../../src/proposal/base/ModuleManager.sol)).
+1. **Subject to change, based on the usage of the FundingVault:** A proposal is composed of a funding mechanism ([FundingManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/fundingManager/RebasingFundingManager.sol)) and a set of modules ([ModuleManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/base/ModuleManager.sol)).
 2. Each proposal has a unique id.
 3. The token being accepted for funding is non-changeable and set during initialization.
 4. Authorizations are done via an IAuthorizer instance. This is also static and cannot be changed, once set.
