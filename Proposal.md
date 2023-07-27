@@ -37,7 +37,9 @@ Returns the manager of the Proposal.
 
 **1. init**
 
-`function init( uint proposalId_, address manager_, IERC20 token_, address[] calldata modules, IAuthorizer authorizer_, IPaymentProcessor paymentProcessor_ ) external override (IProposal) initializer`
+```solidity
+function init( uint proposalId_, address manager_, IERC20 token_, address[] calldata modules, IAuthorizer authorizer_, IPaymentProcessor paymentProcessor_ ) external override (IProposal) initializer
+```
 
 1. This function is used to initialize a proposal including the manager, Module Manager, Contribution Manager and Funding Vault.
 2. The `proposalID` and `token` is set.
@@ -54,7 +56,9 @@ Returns the manager of the Proposal.
 
 **2. executeTx**
 
-`function executeTx(address target, bytes memory data) external onlyManagerOrAuthorized returns (bytes memory)`
+```solidity
+function executeTx(address target, bytes memory data) external onlyManagerOrAuthorized returns (bytes memory)
+```
 
 Executes a call on target `target` with call data `data`. This function is only callable by authorized caller and **will revert** if the transaction fails.
 
