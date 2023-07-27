@@ -1,5 +1,6 @@
-# Home
-# Proposal
+# [Home](https://github.com/InverterNetwork/inverter-contracts/wiki)
+- [Introduction](https://github.com/InverterNetwork/inverter-contracts/wiki)
+# [Proposals](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposal)
 - Proposal
 - ModuleManager
 - FundingVault
