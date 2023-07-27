@@ -32,7 +32,9 @@ Modifier to ensure that the address `module` is not a valid module.
 
 **1. hasRole**
 
-`function hasRole(address module, bytes32 role, address account) external returns (bool);`
+```solidity
+function hasRole(address module, bytes32 role, address account) external returns (bool);
+```
 
 Returns whether the account `account` holds the role `role` in the module's `module` access control context.
 
@@ -48,7 +50,9 @@ Returns whether the account `account` holds the role `role` in the module's `mod
 
 **2. isModule**
 
-`function isModule(address module) external returns (bool);`
+```solidity
+function isModule(address module) external returns (bool);
+```
 
 Returns whether the address `module` is added as module.
 
@@ -62,7 +66,9 @@ Returns whether the address `module` is added as module.
 
 **3. listModules**
 
-`function listModules() external view returns (address[] memory);`
+```solidity
+function listModules() external view returns (address[] memory);
+```
 
 Returns the list of all modules.
 
@@ -72,7 +78,9 @@ Returns the list of all modules.
 
 **4. modulesSize**
 
-`function modulesSize() external view returns (uint);`
+```solidity
+function modulesSize() external view returns (unit);
+```
 
 Returns the number of modules.
 
@@ -92,7 +100,9 @@ Returns the number of modules.
 
 **1. addModule**
 
-`function addModule(address module) external;`
+```solidity
+function addModule(address module) external;
+```
 
 Adds address `module` as module. This function is only callable by authorized address and fails if address is invalid or address already added as module.
 
@@ -102,7 +112,9 @@ Adds address `module` as module. This function is only callable by authorized ad
 
 **2. removeModule**
 
-`function removeModule(address module) external;`
+```solidity
+function removeModule(address module) external;
+```
 
 Removes address `module` as module. This function is only callable by authorized address and fails if address not added as module.
 
@@ -112,7 +124,9 @@ Removes address `module` as module. This function is only callable by authorized
 
 **3. executeTxFromModule**
 
-`function executeTxFromModule(address to, bytes memory data) external returns (bool, bytes memory);`
+```solidity
+function executeTxFromModule(address to, bytes memory data) external returns (bool, bytes memory);
+```
 
 Executes a call to `to` with call data `data` either via call. This function is only callable by enabled modules.
 
@@ -128,7 +142,9 @@ Executes a call to `to` with call data `data` either via call. This function is 
 
 **4. grantRole**
 
-`function grantRole(bytes32 role, address account) external;`
+```solidity
+function grantRole(bytes32 role, address account) external;
+```
 
 Grants role `role` to account `account` in caller's access control context. This function is only callable by enabled module.
 
@@ -139,7 +155,9 @@ Grants role `role` to account `account` in caller's access control context. This
 
 **5. revokeRole**
 
-`function revokeRole(bytes32 role, address account) external;`
+```solidity
+function revokeRole(bytes32 role, address account) external;
+```
 
 Revokes role `role` from account `account` in caller's access control context. This function is only callable by enabled module.
 
@@ -150,7 +168,9 @@ Revokes role `role` from account `account` in caller's access control context. T
 
 **6. renounceRole**
 
-`function renounceRole(address module, bytes32 role) external;`
+```solidity
+function renounceRole(address module, bytes32 role) external;
+```
 
 Renounces the caller's role `role` in module's `module` access control context.
 
