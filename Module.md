@@ -15,6 +15,8 @@ File: [Module.sol](../../src/modules/base/Module.sol)
 Modifier to guarantee function is only callable by addresses authorized via Proposal.
 `onlyAuthorized` functions SHOULD only be used to trigger callbacks from the proposal via the `_triggerProposalCallback()` function.
 
+<br>
+
 **2. onlyProposal**
 
 Modifier to guarantee function is only callable by the proposal. `onlyProposal` functions MUST only access the module's storage, i.e. `__Module_` variables. Advised to use function prefix `__Module_`
@@ -33,6 +35,8 @@ Returns the module's identifier. The identifier is defined as the keccak256 hash
 
 1. Returns the module's identifier. (Each module is identified via a unique identifier based on its major version, title, and url given in the metadata.)
 
+<br>
+
 **2. version**
 
 ```solidity
@@ -46,6 +50,8 @@ This function returns the module's version.
 1. The module's major version.
 2. The module's minor version.
 
+<br>
+
 **3. url**
 
 ```solidity
@@ -58,6 +64,8 @@ This function returns the module's URL.
 
 1. The module's URL.
 
+<br>
+
 **4. title**
 
 ```solidity
@@ -69,6 +77,8 @@ This function returns the module's title.
 **Return data**
 
 1. The module's title.
+
+<br>
 
 **5. proposal**
 
@@ -98,6 +108,8 @@ The module's initializer function. CAN be overriden by downstream contract. MUST
 2. `Metadata metadata` -> The module's metadata.
 3. `bytes configdata` -> Variable config data for specific module implementations.
 
+<br>
+
 **2. pause**
 
 ```solidity
@@ -105,6 +117,8 @@ function pause() external;
 ```
 
 Pauses the module. Only callable by authorized addresses.
+
+<br>
 
 **3. unpause**
 
@@ -122,23 +136,33 @@ This is a section of the documentation that breaks down the Module documentation
 
 Modules are used within the Inverter Network to implement specific business logic that can be added to a proposal during its initialization.
 
+<br>
+
 **Trust assumptions**
 
 Modules must be trusted by the proposal creator.
+
+<br>
 
 **Initilization**
 
 Modules are activated in a proposal during its initialization.
 They can be deactivated by authorized addresses at any time.
 
+<br>
+
 **The Base Module Contract**
 
 The base Module contract (`src/modules/base/Module.sol`) provides a framework for triggering and receiving proposal callbacks (via `call`) and a modifier to authenticate callers via the module's proposal using the `IAuthorizer` interface.
+
+<br>
 
 **Proposal Callbacks**
 
 A module can trigger a callback from its proposal via the internal `_triggerProposalCallback(funcData, op)` function.
 The callback is executed via `call` in the module's context.
+
+<br>
 
 **Callbacks executed in the Module's Context**
 
@@ -181,11 +205,15 @@ function __Module_doSmth(
 }
 ```
 
+<br>
+
 **Initialization**
 
 The contract provides a `__Module_init(proposal)` function for initialization that **MUST** be called during the downstream module contract's `init()` function in order to correctly initialize the storage.
 
 The `init()` function is declared inside the base `Module` contract and, therefore, has to be implemented inside the downstream contract.
+
+<br>
 
 **User Authentication**
 
