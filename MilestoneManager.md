@@ -1,9 +1,9 @@
-File: [MilestoneManager.sol](../../src/modules/MilestoneManager.sol)
+File: [MilestoneManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/logicModule/MilestoneManager.sol)
 
 ## Things to know
 
 1. This is a module to manage milestones for a proposal.
-2. A milestone can exists in 4 different states:
+2. A milestone can exist in 4 different states:
    - `added`:
      The milestone got added to the contract.
    - `active`:
