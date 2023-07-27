@@ -1,4 +1,4 @@
-File: [PaymentClient.sol](../../src/modules/mixins/PaymentClient.sol)
+File: [PaymentClient.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/base/mixins/PaymentClient.sol)
 
 ## Things to know
 1. The PaymentClient mixin enables modules to create payment orders that are processable by a proposal's `{IPaymentProcessor}` module.
