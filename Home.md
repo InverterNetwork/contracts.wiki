@@ -3,6 +3,6 @@
 # Inverter Network Documentation
 *Build, customize, and innovate with Inverter's modular logic and extensive web3 interoperability.*
 
-<br>
+<br><br>
 
-This wiki contains the documentation of the **Inverter Network** smart contracts. You can navigate the documentation via the sidebar on the right!
+This wiki contains the documentation of the **Inverter Network** smart contracts. You can navigate the documentation via the sidebar on the right! 👉 
