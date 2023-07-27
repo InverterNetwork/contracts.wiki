@@ -1,12 +1,12 @@
-File: [SingleVoteGovernance.sol](../../src/modules/governance/SingleVoteGovernor.sol)
+File: [SingleVoteGovernance.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/authorizer/SingleVoteGovernor.sol)
 
 ## Things to know
 
-1. This contract implements a single vote governance module.
-2. This contract keeps a list of authorized addresses and these addresses can create `Votes` wich other addresses can support or reject.
-3. Votes are open for a set length of time. If they don't reach quorum at time of voting, they won't be able to be executed later, even if the quorum is lowered.
+1. This contract implements a single-vote governance module.
+2. This contract keeps a list of authorized addresses, and these addresses can create `Votes` that other addresses can support or reject.
+3. Votes are open for a set length of time. If they don't reach quorum at the time of voting, they won't be able to be executed later, even if the quorum is lowered.
 4. Each address can vote only once. Votes can not be modified.
-5. The stored action can only be executed after the voting period ends, even if quorum was reached earlier.
+5. The stored action can only be executed after the voting period ends, even if the quorum was reached earlier.
 
 ## Modifier(s)
 
