@@ -2,7 +2,7 @@
 # [Proposals](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposals)
 - [Proposal](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposal)
 - [ModuleManager](https://github.com/InverterNetwork/inverter-contracts/wiki/ModuleManager)
-- [FundingVault](https://github.com/InverterNetwork/inverter-contracts/wiki/FundingVault)
+- [FundingManager](https://github.com/InverterNetwork/inverter-contracts/wiki/FundingManager)
 # [Modules](https://github.com/InverterNetwork/inverter-contracts/wiki/Modules)
 - [Module](https://github.com/InverterNetwork/inverter-contracts/wiki/Module)
 - [PaymentClient](https://github.com/InverterNetwork/inverter-contracts/wiki/PaymentClient)
