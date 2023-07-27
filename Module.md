@@ -1,4 +1,4 @@
-File: [Module.sol](../../src/modules/base/Module.sol)
+File: [Module.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/base/Module.sol)
 
 ## Things to know
 
