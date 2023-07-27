@@ -1,6 +1,6 @@
-# Inverter Network Documentation
+## Introduction
 
-These folders contain the documentation of the Inverter Network smart contracts.
+This wiki contains the documentation of the **Inverter Network** smart contracts.
 
 ## Contents
 
