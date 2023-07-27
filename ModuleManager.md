@@ -12,17 +12,25 @@ File: [ModuleManager.sol](../../src/proposal/base/ModuleManager.sol)
 
 Modifier to ensure that `msg.sender` is authorized to mutate module manager's state.
 
+<br>
+
 **2. onlyModule**
 
 Modifier to ensure that the `msg.sender` is a valid module. The `msg.sender` is in the `_modules` list
 
+<br>
+
 **3. validModule(address module)**
 
-Modifier to ensure that the address `module` is a valid module. This is same as isModule\_ check plus also checking if address `module` is not same as the address(ModuleManager).
+Modifier to ensure that the address `module` is a valid module. This is same as isModule\_ check plus also checking if address `module` is not the same as the address(ModuleManager).
+
+<br>
 
 **4. isModule\_(address module)**
 
 Modifier to ensure that the address `module` is a valid module. The `module` address is in the `_modules` list.
+
+<br>
 
 **5. isNotModule(address module)**
 
@@ -48,6 +56,8 @@ Returns whether the account `account` holds the role `role` in the module's `mod
 
 `bool` -> Returns true if the account `account` holds the role `role` in the module's `module` access control context else returns `false`.
 
+<br>
+
 **2. isModule**
 
 ```solidity
@@ -64,6 +74,8 @@ Returns whether the address `module` is added as module.
 
 `bool` -> True if address `module` was a valid module else false.
 
+<br>
+
 **3. listModules**
 
 ```solidity
@@ -75,6 +87,8 @@ Returns the list of all modules.
 **Return Data**
 
 `address[]` -> the array of addresses containing valid modules.
+
+<br>
 
 **4. modulesSize**
 
@@ -103,31 +117,32 @@ Returns the number of modules.
 ```solidity
 function addModule(address module) external;
 ```
-
 Adds address `module` as module. This function is only callable by authorized address and fails if address is invalid or address already added as module.
 
 **Parameter(s)**
 
 1. `address module` -> The module address to add.
 
+<br>
+
 **2. removeModule**
 
 ```solidity
 function removeModule(address module) external;
 ```
-
 Removes address `module` as module. This function is only callable by authorized address and fails if address not added as module.
 
 **Parameter(s)**
 
 1. `address module` -> The module address to remove.
 
+<br>
+
 **3. executeTxFromModule**
 
 ```solidity
 function executeTxFromModule(address to, bytes memory data) external returns (bool, bytes memory);
 ```
-
 Executes a call to `to` with call data `data` either via call. This function is only callable by enabled modules.
 
 **Parameter(s)**
@@ -140,12 +155,13 @@ Executes a call to `to` with call data `data` either via call. This function is 
 1. `bool` -> Boolean indicating whether the call succeeded.
 2. `bytes` -> The return data of the call (in bytes).
 
+<br>
+
 **4. grantRole**
 
 ```solidity
 function grantRole(bytes32 role, address account) external;
 ```
-
 Grants role `role` to account `account` in caller's access control context. This function is only callable by enabled module.
 
 **Parameter(s)**
@@ -153,12 +169,13 @@ Grants role `role` to account `account` in caller's access control context. This
 1. `bytes32 role` -> The access control role.
 2. `address account` -> The account to revoke role for.
 
+<br>
+
 **5. revokeRole**
 
 ```solidity
 function revokeRole(bytes32 role, address account) external;
 ```
-
 Revokes role `role` from account `account` in caller's access control context. This function is only callable by enabled module.
 
 **Parameter(s)**
@@ -166,12 +183,13 @@ Revokes role `role` from account `account` in caller's access control context. T
 1. `bytes32 role` -> The access control role.
 2. `address account` -> The account to revoke role for.
 
+<br>
+
 **6. renounceRole**
 
 ```solidity
 function renounceRole(address module, bytes32 role) external;
 ```
-
 Renounces the caller's role `role` in module's `module` access control context.
 
 **Parameter(s)**
