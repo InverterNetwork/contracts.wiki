@@ -1,5 +1,3 @@
-## Proposal.sol
-
 File: [Proposal.sol](../../src/proposal/Proposal.sol)
 
 ### Things to know
