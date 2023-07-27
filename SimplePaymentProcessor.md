@@ -1,4 +1,4 @@
-File: [SimplePaymentProcessor.sol](.[./../src/modules/SimplePaymentProcessor.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/paymentProcessor/SimplePaymentProcessor.sol))
+File: [SimplePaymentProcessor.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/paymentProcessor/SimplePaymentProcessor.sol)
 
 ## Things to know
 
