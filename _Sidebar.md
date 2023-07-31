@@ -1,4 +1,5 @@
 # [Home](https://github.com/InverterNetwork/inverter-contracts/wiki)
+# [Factories]()
 # [Proposals](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposals)
 - [Proposal](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposal)
 - [ModuleManager](https://github.com/InverterNetwork/inverter-contracts/wiki/ModuleManager)
