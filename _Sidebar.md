@@ -2,7 +2,7 @@
 # [Factories](https://github.com/InverterNetwork/inverter-contracts/wiki/Factories)
 - [Module Factory](https://github.com/InverterNetwork/inverter-contracts/wiki/Module-Factory)
 - [Orchestrator Factory](https://github.com/InverterNetwork/inverter-contracts/wiki/Orchestrator-Factory)
-# [Orchestrators](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposals)
+# [Orchestrators](https://github.com/InverterNetwork/inverter-contracts/wiki/Orchestrators)
 - [Orchestrator](https://github.com/InverterNetwork/inverter-contracts/wiki/Proposal)
 - [ModuleManager](https://github.com/InverterNetwork/inverter-contracts/wiki/ModuleManager)
 - [FundingManager](https://github.com/InverterNetwork/inverter-contracts/wiki/FundingManager)
