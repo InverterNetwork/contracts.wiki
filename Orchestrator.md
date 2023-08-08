@@ -34,19 +34,27 @@ modifier onlyAuthorizedOrManager()
 
 # View Function(s)
 
-**1. version**
+## 1. **version**
 
 `function version() external pure returns (string memory)`
 
 Returns the version of the proposal instance.
 
-<br>
+### Return Data:
 
-**2. manager**
+1. string: Returned string represents the current version of the `Orchestrator`.
 
-`function manager() public view override (OwnableUpgradeable, IProposal) returns (address)`
+> **NOTE:** Default Orchestrator returns a hardcoded `1` for this function.
+
+## 2. **manager**
+
+`function manager() public view override (OwnableUpgradeable, IOrchestrator) returns (address)`
 
 Returns the manager of the Proposal.
+
+### Return data:
+
+address: Address of the manager of the Orchestrator. Currently returns the owner only.
 
 ## Write Function(s)
 
