@@ -19,8 +19,6 @@ modifier onlyAuthorized()
 
 1. Modifier to guarantee function is only callable by authorized address.
 
-<br>
-
 ## 2. **onlyAuthorizedOrManager**
 
 ```solidity
@@ -54,9 +52,33 @@ Returns the manager of the Proposal.
 
 ### Return data:
 
-address: Address of the manager of the Orchestrator. Currently returns the owner only.
+1. address: Address of the manager of the Orchestrator. Currently returns the owner only.
 
-## Write Function(s)
+## 3. **owner**
+
+## 4. **token**
+
+## 5. **orchestratorId**
+
+## 6. **fundingManger**
+
+## 7. **authorizer**
+
+## 8. **paymentProcessor**
+
+## 9. **findModuleAddressInOrchestrator**
+
+## 10. **verifyAddressIsPaymentProcessor**
+
+## 11. **verifyAddressIsRecurringPaymentManager**
+
+## 12. **verifyAddressIsMilestoneManager**
+
+## 13. **verifyAddressIsFundingManager**
+
+## 14. **verifyAddressIsAuthorizerModule**
+
+# Write Function(s)
 
 **1. init**
 
