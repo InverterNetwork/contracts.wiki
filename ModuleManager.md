@@ -61,20 +61,22 @@ Modifier to ensure that the maximum permissible limit of 128 modules inside of a
 ## 1. **hasRole**
 
 ```solidity
-function hasRole(address module, bytes32 role, address account) external returns (bool);
+function hasRole(address module, bytes32 role, address account)
+        external
+        returns (bool);
 ```
 
 Returns whether the account `account` holds the role `role` in the module's `module` access control context.
 
-**Parameter(s)**
+### **Parameter(s)**
 
-1. `address module` -> The module in which's access control context the role is checked.
+1. `address module` -> The module in whose access control context the role is to be checked.
 2. `bytes32 role` -> The access control role.
-3. `address account` -> The account to check role for.
+3. `address account` -> The account to check the role for.
 
-**Return Data**
+### **Return Data**
 
-`bool` -> Returns true if the account `account` holds the role `role` in the module's `module` access control context else returns `false`.
+`bool` -> Returns true if the account `account` holds the role `role` in the module's `module` access control context otherwise, returns `false`.
 
 ## 2. **isModule**
 
@@ -82,17 +84,15 @@ Returns whether the account `account` holds the role `role` in the module's `mod
 function isModule(address module) external returns (bool);
 ```
 
-Returns whether the address `module` is added as module.
+Returns whether the address `module` is added as module in the orchestrator contract (that extends this ModuleManager contract)
 
-**Parameter(s)**
+### **Parameter(s)**
 
 1. `address module` -> The module to check.
 
-**Return Data**
+### **Return Data**
 
 `bool` -> True if address `module` was a valid module else false.
-
-<br>
 
 ## 3. **listModules**
 
@@ -102,9 +102,9 @@ function listModules() external view returns (address[] memory);
 
 Returns the list of all modules.
 
-**Return Data**
+### **Return Data**
 
-`address[]` -> the array of addresses containing valid modules.
+`address[]` -> the array of addresses containing all valid modules.
 
 ## 4. **modulesSize**
 
@@ -114,17 +114,9 @@ function modulesSize() external view returns (unit);
 
 Returns the number of modules.
 
-**Return Data**
+### **Return Data**
 
-`uint` -> the number of modules.
-
-**Parameter(s)**
-
-1. `address module` -> The address of which the previous element in the list should be found.
-
-**Return Data**
-
-1. `address previousModule` -> The address of the previous module.
+`uint8` -> the number of modules.
 
 # Write Function(s)
 
