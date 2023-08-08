@@ -1,12 +1,13 @@
 File: [Orchestrator.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/orchestrator/Orchestrator.sol)
 
-## Things to know
+# Things to know
 
-1. **Subject to change, based on the usage of the FundingVault:** A proposal is composed of a funding mechanism ([FundingManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/fundingManager/RebasingFundingManager.sol)) and a set of modules ([ModuleManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/base/ModuleManager.sol)).
-2. Each proposal has a unique id.
-3. The token being accepted for funding is non-changeable and set during initialization.
-4. Authorizations are done via an IAuthorizer instance. This is also static and cannot be changed, once set.
-5. Payments, which will be initiated by modules, are processed via a non-changeable `{IPaymentProcessor}` instance.
+1. An orchestrator contract, orchestrates the logic, interactions and fundings between different inverter modules to run your customized workflows.
+2. An orchestrator is composed of a funding mechanism ([FundingManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/fundingManager/RebasingFundingManager.sol)) and a set of modules ([ModuleManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/base/ModuleManager.sol)).
+3. Each orchestrator has a unique ID, assigned to it by the `OrchestratorFactory`.
+4. The token being accepted for funding cannot be changed and is set during initialization.
+5. Authorizations are done via an `IAuthorizer` instance. This is also static and cannot be changed, once set.
+6. Payments, which will be initiated by modules, are processed via a non-changeable `{IPaymentProcessor}` instance.
 
 ## Modifier(s)
 
