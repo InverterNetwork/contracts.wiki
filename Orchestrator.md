@@ -153,14 +153,16 @@ function verifyAddressIsPaymentProcessor(address paymentProcessorAddress)
         view
         returns (bool);
 ```
+
+Verify whether the given address is a payment processor. This is done by typecasting the address passed to the function in the relevant module and then calling a view function from that contract to see if the call passes or not.
+
 ### Parameters
 
-1.
+1. address paymentProcessorAddress: The address which is checked for being a paymentProcessor
 
 ### Return Data
 
-1. 
-
+1. bool: bool that determines whether the address passed to the function was a paymentProcessor or not.
 
 ## 11. **verifyAddressIsRecurringPaymentManager**
 
@@ -170,14 +172,15 @@ function verifyAddressIsRecurringPaymentManager(
     ) external view returns (bool);
 ```
 
+Verify whether the given address is the recurring payment manager. This is done by typecasting the address passed to the function in the relevant module and then calling a view function from that contract to see if the call passes or not.
+
 ### Parameters
 
-1.
+1. address recurringPaymentManager: The address which is checked for being a recurringPaymentManager
 
 ### Return Data
 
-1. 
-
+1. bool: bool that determines whether the address passed to the function was a recurringPaymentManager or not.
 
 ## 12. **verifyAddressIsMilestoneManager**
 
@@ -188,13 +191,15 @@ function verifyAddressIsMilestoneManager(address milestoneManagerAddress)
         returns (bool);
 ```
 
+Verify whether the given address is the milestone manager module. This is done by typecasting the address passed to the function in the relevant module and then calling a view function from that contract to see if the call passes or not.
+
 ### Parameters
 
-1.
+1. address milestoneManagerAddress: The address which is checked for being a milestoneManager
 
 ### Return Data
 
-1. 
+1. bool: bool that determines whether the address passed to the function was a milestoneManager or not.
 
 
 ## 13. **verifyAddressIsFundingManager**
@@ -206,13 +211,15 @@ function verifyAddressIsFundingManager(address fundingManagerAddress)
         returns (bool);
 ```
 
+Verify whether the given address is a funding manager. This is done by typecasting the address passed to the function in the relevant module and then calling a view function from that contract to see if the call passes or not.
+
 ### Parameters
 
-1.
+1. address fundingManagerAddress: The address which is checked for being a fundingManager
 
 ### Return Data
 
-1. 
+1. bool: bool that determines whether the address passed to the function was a fundingManager or not. 
 
 
 ## 14. **verifyAddressIsAuthorizerModule**
@@ -224,13 +231,15 @@ function verifyAddressIsAuthorizerModule(address authModule)
         returns (bool);
 ```
 
-### Parameters
+Verify whether the given address is an IAuthorizer module. This is done by typecasting the address passed to the function in the relevant module and then calling a view function from that contract to see if the call passes or not.
 
-1.
+### Parameters
+ 
+1. address authModule: The address which is checked for being a authModule
 
 ### Return Data
 
-1. 
+1. bool: bool that determines whether the address passed to the function was an authModule or not. 
 
 # Write Function(s)
 
