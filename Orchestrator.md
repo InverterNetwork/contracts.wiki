@@ -243,7 +243,7 @@ Verify whether the given address is an IAuthorizer module. This is done by typec
 
 # Write Function(s)
 
-**1. init**
+## 1. **init**
 
 ```solidity
 function init( uint proposalId_, address manager_, IERC20 token_, address[] calldata modules, IAuthorizer authorizer_, IPaymentProcessor paymentProcessor_ ) external override (IProposal) initializer
@@ -262,9 +262,7 @@ function init( uint proposalId_, address manager_, IERC20 token_, address[] call
 5. `IAuthorizer authorizer_` -> `IAuthorizer` instance of the authorizer module which will be used for access control in the Proposal being created
 6. `IPaymentProcessor paymentProcessor_` -> `IPaymentProcessor` instance of the payment processor module which will be used to handle all aspects of payments in the proposal being created.
 
-<br>
-
-**2. executeTx**
+## 2. **executeTx**
 
 ```solidity
 function executeTx(address target, bytes memory data) external onlyManagerOrAuthorized returns (bytes memory)
@@ -280,3 +278,40 @@ Executes a call on target `target` with call data `data`. This function is only 
 **Return Data**
 
 1. `bytes` -> The return data of the call made in the function `executeTx`.
+
+## 3. **setAuthorizer**
+
+```solidity
+function setAuthorizer(IAuthorizer authorizer_) external;
+```
+
+Replaces the current authorizer with `_authorizer`. Only callable by authorized caller.
+
+### Parameters
+
+1. IAuthorizer authorizer_: The IAuthorizer instance of the new authorizer module
+
+## 4. **setFundingManager**
+
+```solidity
+function setFundingManager(IFundingManager fundingManager_) external;
+```
+
+Replaces the current funding manager with `fundingManager_`. Only callable by authorized caller.
+
+### Parameters
+
+1. IFundingManager fundingManager_: The IFundingManager instance of the new funding manager module.
+
+## 5. **setPaymentProcessor**
+
+```solidity
+function setPaymentProcessor(IPaymentProcessor paymentProcessor_)
+        external;
+```
+
+Replaces the current payment processor with `paymentProcessor_`. Only callable by authorized caller.
+
+### Parameters
+
+1. IPaymentProcessor paymentProcessor_: The IPaymentProcessor instance of the new payment processor module.
