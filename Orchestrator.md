@@ -246,31 +246,42 @@ Verify whether the given address is an IAuthorizer module. This is done by typec
 ## 1. **init**
 
 ```solidity
-function init( uint proposalId_, address manager_, IERC20 token_, address[] calldata modules, IAuthorizer authorizer_, IPaymentProcessor paymentProcessor_ ) external override (IProposal) initializer
+function init(
+        uint orchestratorId,
+        address owner,
+        IERC20 token,
+        address[] calldata modules,
+        IFundingManager fundingManager,
+        IAuthorizer authorizer,
+        IPaymentProcessor paymentProcessor
+    ) external;
 ```
 
-1. This function is used to initialize a proposal including the manager, Module Manager, Contribution Manager and Funding Vault.
-2. The `proposalID` and `token` is set.
-3. The Authorizer and the Payment Processor modules are added to the Proposal.
+1. This function is used to initialize an orchestrator including the transfer of ownership to `owner`, initialization of Module Manager, and setting the values for `orchestratorId` and the orchestrator `token`.
+2. The compulsory modules are initialized and added to the orchestrator contract, which includes the Funding Manager, Authorizer, and Payment Processor.
+3. The optional modules to be added to the Orchestrator are passed in the array `modules` and added to the orchestrator.
 
-**Parameters**
+### **Parameters**
 
-1. `uint proposalId_` -> An unsigned integer that will be used as the ID of the proposal being created
-2. `address manager_` -> Address of the manager of the proposal
+1. `uint orchestratorId_` -> An unsigned integer that will be used as the ID of the orchestrator being created
+2. `address owner_` -> Address of the owner of the orchestrator
 3. `IERC20 token_` -> `IERC20` instance of the token which will be used for funding
-4. `address[] modules` -> Array of addresses of modules which will be used in the proposal being created
-5. `IAuthorizer authorizer_` -> `IAuthorizer` instance of the authorizer module which will be used for access control in the Proposal being created
-6. `IPaymentProcessor paymentProcessor_` -> `IPaymentProcessor` instance of the payment processor module which will be used to handle all aspects of payments in the proposal being created.
+4. `address[] modules` -> Array of addresses of modules that will be used in the orchestrator being created
+5. `IFundingManager fundingManger_` -> `IFundingManager` instance of the fundingManager modules which will be used to handle all funding related operations in the orchestrator contract.
+6. `IAuthorizer authorizer_` -> `IAuthorizer` instance of the authorizer module which will be used for access control in the orchestrator being created
+7. `IPaymentProcessor paymentProcessor_` -> `IPaymentProcessor` instance of the payment processor module which will be used to handle all aspects of payments in the orchestrator being created.
 
 ## 2. **executeTx**
 
 ```solidity
-function executeTx(address target, bytes memory data) external onlyManagerOrAuthorized returns (bytes memory)
+function executeTx(address target, bytes memory data)
+        external
+        returns (bytes memory);
 ```
 
 Executes a call on target `target` with call data `data`. This function is only callable by authorized caller and **will revert** if the transaction fails.
 
-**Parameters**
+### **Parameters**
 
 1. `address target` -> The address to call
 2. `bytes data` -> Calldata that will be used in the call
