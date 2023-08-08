@@ -56,27 +56,181 @@ Returns the manager of the Proposal.
 
 ## 3. **owner**
 
+```solidity
+function owner() external view returns (address);
+```
+
+Returns the address of the owner of the orchestrator.
+
+### Return Data
+
+1. address: Address of the owner of the Orchestrator.
+
 ## 4. **token**
+
+```solidity
+function token() external view returns (IERC20);
+```
+
+The orchestrator's {IERC20} token accepted for fundings and used for payments.
+
+### Return Data
+
+1. IERC20: IERC20 instance of the token used for payments and funding across the orchestrator.
 
 ## 5. **orchestratorId**
 
+```solidity
+function orchestratorId() external view returns (unit);
+```
+
+Returns the orchestrator's id. This is a unique id set by the {OrchestratorFactory} during initialization.
+
+### Return Data
+
+1. uint: ID of the current orchestrator contract.
+
 ## 6. **fundingManger**
+
+```solidity
+function fundingManager() external view returns (IFundingManager);
+```
+
+The {IFundingManager} implementation used to hold and distribute funds.
+
+### Return Data
+
+1. IFundingManger: IFundingManger instance of the orchestrator's funding manager.
 
 ## 7. **authorizer**
 
+```solidity
+function authorizer() external view returns (IAuthorizer);
+```
+
+The {IAuthorizer} implementation used to authorize addresses.
+
+### Return Data
+
+1. IAuthorizer: IAuthorizer instance of the orchestrator's authorizer.
+
 ## 8. **paymentProcessor**
+
+```solidity
+function paymentProcessor() external view returns (IPaymentProcessor);
+```
+
+The {IPaymentProcessor} implementation used to process module payments.
+
+### Return Data
+
+1. IPaymentProcessor: IPaymentProcessor instance of the orchestrator's payment processor.
 
 ## 9. **findModuleAddressInOrchestrator**
 
+```solidity
+function findModuleAddressInOrchestrator(string calldata moduleName)
+        external
+        view
+        returns (address);
+```
+
+Finds the address of a given module using it's name in an orchestrator. If not found, function reverts.
+
+### Parameters
+
+1. string moduleName: Name of the module that needs to be searched
+
+### Return Data
+
+1. address: address of the module passed to the function. 
+
 ## 10. **verifyAddressIsPaymentProcessor**
+
+```solidity
+function verifyAddressIsPaymentProcessor(address paymentProcessorAddress)
+        external
+        view
+        returns (bool);
+```
+### Parameters
+
+1.
+
+### Return Data
+
+1. 
+
 
 ## 11. **verifyAddressIsRecurringPaymentManager**
 
+```solidity
+function verifyAddressIsRecurringPaymentManager(
+        address recurringPaymentManager
+    ) external view returns (bool);
+```
+
+### Parameters
+
+1.
+
+### Return Data
+
+1. 
+
+
 ## 12. **verifyAddressIsMilestoneManager**
+
+```solidity
+function verifyAddressIsMilestoneManager(address milestoneManagerAddress)
+        external
+        view
+        returns (bool);
+```
+
+### Parameters
+
+1.
+
+### Return Data
+
+1. 
+
 
 ## 13. **verifyAddressIsFundingManager**
 
+```solidity
+function verifyAddressIsFundingManager(address fundingManagerAddress)
+        external
+        view
+        returns (bool);
+```
+
+### Parameters
+
+1.
+
+### Return Data
+
+1. 
+
+
 ## 14. **verifyAddressIsAuthorizerModule**
+
+```solidity
+function verifyAddressIsAuthorizerModule(address authModule)
+        external
+        view
+        returns (bool);
+```
+
+### Parameters
+
+1.
+
+### Return Data
+
+1. 
 
 # Write Function(s)
 
