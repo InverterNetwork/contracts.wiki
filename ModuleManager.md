@@ -1,42 +1,62 @@
-File: [ModuleManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/base/ModuleManager.sol)
+File: [ModuleManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/orchestrator/base/ModuleManager.sol)
 
-## Things to know
+# Things to know
 
 1. This is a contract to manage modules that can execute transactions via this contract. Also used to manage own role-based access control mechanisms.
 2. The role-based access control mechanism is based on [OpenZeppelin's AccessControl contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/access/AccessControl.sol).
 3. Each module has it's own access control context which it is able to freely manage.
 
-## Modifier(s)
+# Modifier(s)
 
-**1. \_\_ModuleManager_onlyAuthorized**
+## 1. **ModuleManager_onlyAuthorized**
 
-Modifier to ensure that `msg.sender` is authorized to mutate module manager's state.
+```solidity
+modifier __ModuleManager_onlyAuthorized
+```
 
-<br>
+Modifier to ensure that `_msgSender()` is authorized to mutate the module manager's state.
 
-**2. onlyModule**
+## 2. **onlyModule**
 
-Modifier to ensure that the `msg.sender` is a valid module. The `msg.sender` is in the `_modules` list
+```solidity
+modifier onlyModule()
+```
 
-<br>
+Modifier to ensure that the `_msgSender()` is a valid module. The `_msgSender()` is in the `_modules` list
 
-**3. validModule(address module)**
+## 3. **validModule**
 
-Modifier to ensure that the address `module` is a valid module. This is same as isModule\_ check plus also checking if address `module` is not the same as the address(ModuleManager).
+```solidity
+modifier validModule(address module)
+```
 
-<br>
+Modifier to ensure that the address `module` is a valid module. This is the same as the `isModule` check plus also checking if address `module` is not the same as the `address(ModuleManager)`.
 
-**4. isModule\_(address module)**
+## 4. **isModule_**
+
+```solidity
+modifier isModule_(address module)
+```
 
 Modifier to ensure that the address `module` is a valid module. The `module` address is in the `_modules` list.
 
-<br>
+## 5. **isNotModule**
 
-**5. isNotModule(address module)**
+```solidity
+modifier isNotModule(address module)
+```
 
 Modifier to ensure that the address `module` is not a valid module.
 
-## View Function(s)
+## 6. **moduleLimitNotExceeded**
+
+```solidity
+modifier moduleLimitNotExceeded()
+```
+
+Modifier to ensure that the maximum permissible limit of 128 modules inside of an orchestrator is not breached.
+
+# View Function(s)
 
 **1. hasRole**
 
