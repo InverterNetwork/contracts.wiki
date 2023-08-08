@@ -1,4 +1,4 @@
-File: [Proposal.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/proposal/Proposal.sol)
+File: [Orchestrator.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/orchestrator/Orchestrator.sol)
 
 ## Things to know
 
