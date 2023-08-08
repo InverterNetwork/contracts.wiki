@@ -65,6 +65,25 @@ Returns the counter of the current orchestrator id
 ### Return Data
 1. uint: Value of the `_orchestratorIdCounter` variable used to assign IDs to different orchestrator deployments.
 
+## 5. **decoder**
+
+```solidity
+function decoder(bytes memory data)
+        public
+        pure
+        returns (bool requirement)
+```
+
+This function should have been an internal function, but is made public to enable the low-level call to `abi.decode` from the function `_dependencyInjectionRequired`. It is used to decode data of type `bytes` in the form of `(bool, string[])` and returns the bool.
+
+### Parameters
+
+1. bytes data: The dependency data of types `bytes` of a module which contains information about whether a module requires late dependency or not and if yes, a string list of the required modules.
+
+### Return Data
+
+1. bool: A boolean representing whether a module requires late dependency or not.
+
 # Write Functions
 
 ## 1. **createOrchestrator**
