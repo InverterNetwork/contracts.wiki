@@ -9,20 +9,30 @@ File: [Orchestrator.sol](https://github.com/InverterNetwork/inverter-contracts/b
 5. Authorizations are done via an `IAuthorizer` instance. This is also static and cannot be changed, once set.
 6. Payments, which will be initiated by modules, are processed via a non-changeable `{IPaymentProcessor}` instance.
 
-## Modifier(s)
+# Modifier(s)
 
-**1. onlyAuthorized**
+## 1. **onlyAuthorized**
+
+```solidity
+modifier onlyAuthorized()
+```
 
 1. Modifier to guarantee function is only callable by authorized address.
 
 <br>
 
-**2. onlyAuthorizedOrManager**
+## 2. **onlyAuthorizedOrManager**
+
+```solidity
+modifier onlyAuthorizedOrManager()
+```
 
 1. Modifier to guarantee function is only callable by authorized addresses.
 2. Uses the IAuthorizer module to check authorized addresses.
 
-## View Function(s)
+> **NOTE:** In the future, the `Ownable` import may be removed and we can rely on `IAuthorizer` to validate owners.
+
+# View Function(s)
 
 **1. version**
 
