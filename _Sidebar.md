@@ -5,7 +5,6 @@
 # [Orchestrators](https://github.com/InverterNetwork/inverter-contracts/wiki/Orchestrators)
 - [Orchestrator](https://github.com/InverterNetwork/inverter-contracts/wiki/Orchestrator)
 - [ModuleManager](https://github.com/InverterNetwork/inverter-contracts/wiki/ModuleManager)
-- [FundingManager](https://github.com/InverterNetwork/inverter-contracts/wiki/FundingManager)
 # [Modules](https://github.com/InverterNetwork/inverter-contracts/wiki/Modules)
 - [Module](https://github.com/InverterNetwork/inverter-contracts/wiki/Module)
 - [PaymentClient](https://github.com/InverterNetwork/inverter-contracts/wiki/PaymentClient)
