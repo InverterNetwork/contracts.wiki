@@ -70,13 +70,13 @@ Returns whether the account `account` holds the role `role` in the module's `mod
 
 ### **Parameter(s)**
 
-1. `address module` -> The module in whose access control context the role is to be checked.
-2. `bytes32 role` -> The access control role.
-3. `address account` -> The account to check the role for.
+1. `address module`: The module in whose access control context the role is to be checked.
+2. `bytes32 role`: The access control role.
+3. `address account`: The account to check the role for.
 
 ### **Return Data**
 
-`bool` -> Returns true if the account `account` holds the role `role` in the module's `module` access control context otherwise, returns `false`.
+`bool`: Returns true if the account `account` holds the role `role` in the module's `module` access control context otherwise, returns `false`.
 
 ## 2. **isModule**
 
@@ -88,11 +88,11 @@ Returns whether the address `module` is added as module in the orchestrator cont
 
 ### **Parameter(s)**
 
-1. `address module` -> The module to check.
+1. `address module`: The module to check.
 
 ### **Return Data**
 
-`bool` -> True if address `module` was a valid module else false.
+`bool`: True if address `module` was a valid module else false.
 
 ## 3. **listModules**
 
@@ -104,7 +104,7 @@ Returns the list of all modules.
 
 ### **Return Data**
 
-`address[]` -> the array of addresses containing all valid modules.
+`address[]`: the array of addresses containing all valid modules.
 
 ## 4. **modulesSize**
 
@@ -116,7 +116,7 @@ Returns the number of modules.
 
 ### **Return Data**
 
-`uint8` -> the number of modules.
+`uint8`: the number of modules.
 
 # Write Function(s)
 
@@ -125,64 +125,70 @@ Returns the number of modules.
 ```solidity
 function addModule(address module) external;
 ```
-Adds address `module` as module. This function is only callable by authorized address and fails if address is invalid or address already added as module.
 
-**Parameter(s)**
+Adds address `module` as a module in the orchestrator contract. This function is only callable by authorized address and fails if the address is invalid or the address is already added as module.
 
-1. `address module` -> The module address to add.
+### **Parameter(s)**
 
+1. `address module`: The module address to add.
 
 ## 2. **removeModule**
 
 ```solidity
 function removeModule(address module) external;
 ```
-Removes address `module` as module. This function is only callable by authorized address and fails if address not added as module.
 
-**Parameter(s)**
+Removes address `module` as a module from the orchestrator. This function is only callable by authorized address and fails if the address was not added as a module.
 
-1. `address module` -> The module address to remove.
+### **Parameter(s)**
+
+1. `address module`: The module address to remove.
 
 ## 3. **executeTxFromModule**
 
 ```solidity
-function executeTxFromModule(address to, bytes memory data) external returns (bool, bytes memory);
+function executeTxFromModule(address to, bytes memory data)
+        external
+        returns (bool, bytes memory);
 ```
-Executes a call to `to` with call data `data` either via call. This function is only callable by enabled modules.
 
-**Parameter(s)**
+Executes a call to `to` with call data `data` via a low-level solidity `call`. This function is only callable by enabled modules.
 
-1. `address to` -> The address where we need to make a call.
-2. `bytes data` -> The call data to be sent with the call.
+### **Parameter(s)**
 
-**Return Data**
+1. `address to`: The address where we need to make a call.
+2. `bytes data`: The call data to be sent with the call.
 
-1. `bool` -> Boolean indicating whether the call succeeded.
-2. `bytes` -> The return data of the call (in bytes).
+### **Return Data**
+
+1. `bool`: Boolean indicating whether the call succeeded.
+2. `bytes`: The return data of the call (in bytes).
 
 ## 4. **grantRole**
 
 ```solidity
 function grantRole(bytes32 role, address account) external;
 ```
-Grants role `role` to account `account` in caller's access control context. This function is only callable by enabled module.
 
-**Parameter(s)**
+Grants role `role` to account `account` in caller's access control context. This function is only callable by enabled modules.
 
-1. `bytes32 role` -> The access control role.
-2. `address account` -> The account to revoke role for.
+### **Parameter(s)**
+
+1. `bytes32 role`: The access control role.
+2. `address account`: The account to grant the role.
 
 ## 5. **revokeRole**
 
 ```solidity
 function revokeRole(bytes32 role, address account) external;
 ```
-Revokes role `role` from account `account` in caller's access control context. This function is only callable by enabled module.
 
-**Parameter(s)**
+Revokes role `role` from account `account` in caller's access control context. This function is only callable by enabled modules.
 
-1. `bytes32 role` -> The access control role.
-2. `address account` -> The account to revoke role for.
+### **Parameter(s)**
+
+1. `bytes32 role`: The access control role.
+2. `address account`: The account to revoke the role for.
 
 
 ## 6. **renounceRole**
@@ -190,9 +196,10 @@ Revokes role `role` from account `account` in caller's access control context. T
 ```solidity
 function renounceRole(address module, bytes32 role) external;
 ```
-Renounces the caller's role `role` in module's `module` access control context.
 
-**Parameter(s)**
+Renounces the caller's role `role` in the module's `module` access control context.
 
-1. `address module` -> The module in which's access control context the role should be renounced.
-2. `bytes32 role` -> The access control role.
+### **Parameter(s)**
+
+1. `address module`: The module in which's access control context the role should be renounced.
+2. `bytes32 role`: The access control role.
