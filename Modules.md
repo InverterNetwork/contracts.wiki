@@ -17,7 +17,7 @@ This contains documentation about contracts related to the modules.
 - **[TokenGatedRoleAuthorizer]()**
   - asd
 - **[RebasingFundingManager]()**
-  - asd
+  - The Rebasing Funding Manager is a module in the form of a Rebasing ERC20 token, that accepts deposits of the Orchestrator tokens and maintains internal accounting while syncing it with the orchestrator token supply.
 - **[BountyManager]()**
   - A module to manage bounties. This includes being able to add and edit bounties, and to be able to claim those bounties by valid contributors after verification by the `VerifyAdmin`. 
 - **[RecurringPaymentManager]()**
