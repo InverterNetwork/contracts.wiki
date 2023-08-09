@@ -11,6 +11,18 @@ This contains documentation about contracts related to the modules.
 - **[SimplePaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/SimplePaymentProcessor)**
   - A module to process payment orders from other modules
 - **[SingleVoteGovernance](https://github.com/InverterNetwork/inverter-contracts/wiki/SingleVoteGovernance)**
-  - An implementation of a governance module with a single vote system
-- **[ListAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/ListAuthorizer)**
-  - An implementation of a governance module with authorized addresses
+  - An implementation of a governance module with a single-vote system
+- **[RoleAuthorizer]()**
+  - asd
+- **[TokenGatedRoleAuthorizer]()**
+  - asd
+- **[RebasingFundingManager]()**
+  - asd
+- **[BountyManager]()**
+  - A module to manage bounties. This includes being able to add and edit bounties, and to be able to claim those bounties by valid contributors after verification by the `VerifyAdmin`. 
+- **[RecurringPaymentManager]()**
+  - 
+- **[StreamingPaymentProcessor]()**
+  - A module to process payment orders from other modules. This module enables the linear vesting curve. 
+- **[MetadataManager]()**
+  - The `MetadataManager` is used to set the metadata for the `orchestrator`, `team`, and `manager`.
