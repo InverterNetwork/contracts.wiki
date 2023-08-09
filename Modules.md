@@ -13,7 +13,7 @@ This contains documentation about contracts related to the modules.
 - **[SingleVoteGovernance](https://github.com/InverterNetwork/inverter-contracts/wiki/SingleVoteGovernance)**
   - An implementation of a governance module with a single-vote system
 - **[RoleAuthorizer]()**
-  - asd
+  - The Role Authorizer module is a governance module that provides the option to modules to use self-governance and define custom roles or use the role-structure of the orchestrator itself.
 - **[TokenGatedRoleAuthorizer]()**
   - asd
 - **[RebasingFundingManager]()**
