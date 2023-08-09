@@ -21,7 +21,7 @@ This contains documentation about contracts related to the modules.
 - **[BountyManager]()**
   - A module to manage bounties. This includes being able to add and edit bounties, and to be able to claim those bounties by valid contributors after verification by the `VerifyAdmin`. 
 - **[RecurringPaymentManager]()**
-  - 
+  - A logic module to create recurring payment orders and process them using the payment processor of choice. Enables epoch-based payment order vesting, where all previously valid vested payment orders can be triggered entirely or selectively.
 - **[StreamingPaymentProcessor]()**
   - A module to process payment orders from other modules. This module enables the linear vesting curve. 
 - **[MetadataManager]()**
