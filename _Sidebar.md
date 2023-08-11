@@ -16,5 +16,5 @@
 - [RebasingFundingManager](https://github.com/InverterNetwork/inverter-contracts/wiki/Rebasing-Funding-Manager)
 - [BountyManager](https://github.com/InverterNetwork/inverter-contracts/wiki/Bounty-Manager)
 - [RecurringPaymentManager](https://github.com/InverterNetwork/inverter-contracts/wiki/Recurring-Payment-Manager)
-- [StreamingPaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/)
+- [StreamingPaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/Streaming-Payment-Processor)
 - [MetadataManager](https://github.com/InverterNetwork/inverter-contracts/wiki/)
