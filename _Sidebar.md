@@ -12,7 +12,7 @@
 - [SimplePaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/SimplePaymentProcessor)
 - [SingleVoteGovernance](https://github.com/InverterNetwork/inverter-contracts/wiki/SingleVoteGovernance)
 - [RoleAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/Role-Authorizer)
-- [TokenGatedRoleAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/)
+- [TokenGatedRoleAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/Token-Gated-Role-Authorizer)
 - [RebasingFundingManager](https://github.com/InverterNetwork/inverter-contracts/wiki/)
 - [BountyManager](https://github.com/InverterNetwork/inverter-contracts/wiki/)
 - [RecurringPaymentManager](https://github.com/InverterNetwork/inverter-contracts/wiki/)
