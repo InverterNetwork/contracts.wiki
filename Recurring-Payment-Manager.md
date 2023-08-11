@@ -1,0 +1,1 @@
+File: [RecurringPaymentManager](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/logicModule/RecurringPaymentManager.sol)
