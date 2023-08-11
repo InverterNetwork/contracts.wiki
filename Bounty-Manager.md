@@ -92,4 +92,235 @@ Checks if `claimId` already exists.
 
 # View Functions
 
+1. **getBountyInformation**
+
+```solidity
+function getBountyInformation(uint bountyId)
+        external
+        view
+        returns (Bounty memory);
+```
+
+2. **listBountyIds**
+
+```solidity
+function listBountyIds() external view returns (uint[] memory);
+```
+
+3. **isExistingBountyId**
+
+```solidity
+ function isExistingBountyId(uint bountyId) external view returns (bool);
+```
+
+4. **getClaimInformation**
+
+```solidity
+function getClaimInformation(uint claimId)
+        external
+        view
+        returns (Claim memory);
+```
+
+5. **listClaimIds**
+
+```solidity
+function listClaimIds() external view returns (uint[] memory);
+```
+
+6. **isExistingClaimId**
+
+```solidity
+function isExistingClaimId(uint claimId) external view returns (bool);
+```
+
+7. **listClaimIdsForContributorAddress**
+
+```solidity
+function listClaimIdsForContributorAddress(address contributorAddrs)
+        external
+        view
+        returns (uint[] memory);
+```
+
 # Write Functions
+
+## 1. **addBounty**
+
+```solidity
+function addBounty(
+        uint minimumPayoutAmount,
+        uint maximumPayoutAmount,
+        bytes calldata details
+    ) external returns (uint);
+```
+
+Adds a new Bounty. Reverts if an argument invalid.
+
+### Parameters
+
+1. uint minimumPayoutAmount: The minimum amount of tokens the Bounty will pay out upon being claimed
+2. uint maximumPayoutAmount: The maximum amount of tokens the Bounty will pay out upon being claimed
+3. bytes details: The Bounty's details.
+
+### Return Data
+
+1. uint: The newly added Bounty's id.
+
+## 2. **updateBounty**
+
+```solidity
+function updateBounty(uint bountyId, bytes calldata details) external;
+```
+
+Updates a Bounty's information. Reverts if an argument invalid.
+
+### Parameters:
+
+1. uint bountyId: The id of the Bounty that will be updated
+2. bytes details: The Bounty's details
+
+## 3. **lockBounty**
+
+```solidity
+function lockBounty(uint bountyId) external;
+```
+
+Locks the Bounty so it can't be claimed. Only callable by authorized addresses. Reverts if id invalid.
+
+### Parameters
+
+1. uint bountyId: The id of the Bounty that will be locked.
+
+## 4. **addClaim**
+
+```solidity
+function addClaim(
+        uint bountyId,
+        Contributor[] calldata contributors,
+        bytes calldata details
+    ) external returns (uint);
+```
+
+Adds a new Claim. Reverts if an argument invalid.
+
+### Parameters
+
+1. uint bountyId: The contributor information for the Claim
+2. Contributor[] contributors: The Claim's details
+3. bytes details: More relevant details about the claim
+
+### Return Data
+
+1. uint: The newly added Claim's id.
+
+## 5. **updateClaimContributors**
+
+```solidity
+function updateClaimContributors(
+        uint claimId,
+        uint bountyId,
+        Contributor[] calldata contributors
+    ) external;
+```
+
+Updates a Claim's contributor information. Reverts if an argument invalid.
+
+### Parameters
+
+1. uint claimId: The id of the Claim that will be updated.
+2. uint bountyId: The id of the bounty the Claim wants to claim.
+3. Contibutors[] contributors: The contributor information for the Claim.
+
+## 6. **updateClaimDetails**
+
+```solidity
+function updateClaimDetails(uint claimId, bytes calldata details)
+        external;
+```
+
+Updates a Claim Details.
+
+### Parameters
+
+1. uint claimId: The id of the Claim that will be updated.
+2. bytes details: The Claim's details.
+
+## 7. **verifyClaim**
+
+```solidity
+function verifyClaim(uint claimId, uint bountyId) external;
+```
+
+Completes a Bounty by verifying a claim. Only callable by authorized addresses. Reverts if id invalid.
+
+### Parameters
+
+1. uint claimId: The id of the Claim that wants to claim the Bounty.
+2. uint bountyId: The id of the Bounty that will be claimed.
+
+## 8. **grantBountyAdminRole**
+
+```solidity
+function grantBountyAdminRole(address addr) external;
+```
+
+Grants the BountyAdmin Role to a specified address. Only callable by authorized addresses.
+
+### Parameters
+1. address addr: Address that gets the role granted
+
+## 9. **grantClaimAdminRole**
+
+```solidity
+ function grantClaimAdminRole(address addr) external;
+```
+
+Grants the ClaimAdmin Role to a specified address. Only callable by authorized addresses.
+
+### Parameters
+1. address addr: Address that gets the role granted
+
+## 10. **grantVerifyAdminRole**
+
+```solidity
+ function grantVerifyAdminRole(address addr) external;
+```
+
+Grants the VerifyAdmin Role to a specified address. Only callable by authorized addresses.
+
+### Parameters
+1. address addr: Address that gets the role granted
+
+## 11. **revokeBountyAdminRole**
+
+```solidity
+function revokeBountyAdminRole(address addr) external;
+```
+
+Revokes the BountyAdmin Role from a specified address. Only callable by authorized addresses.
+
+### Parameters
+1. address addr: Address that gets their role revoked
+
+## 12. **revokeClaimAdminRole**
+
+```solidity
+function revokeClaimAdminRole(address addr) external;
+```
+
+Revokes the ClaimAdmin Role from a specified address. Only callable by authorized addresses.
+
+### Parameters
+1. address addr: Address that gets their role revoked
+
+## 13. **revokeVerifyAdminRole**
+
+```solidity
+function revokeVerifyAdminRole(address addr) external;
+```
+
+Revokes the VerifyAdmin Role from a specified address. Only callable by authorized addresses.
+
+### Parameters
+1. address addr: Address that gets their role revoked
