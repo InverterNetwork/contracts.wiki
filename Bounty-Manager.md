@@ -6,8 +6,9 @@ File: [BountyManager.sol](https://github.com/InverterNetwork/inverter-contracts/
 2. This includes being able to add and edit bounties, and to be able to claim those bounties by valid contributors after verification by the `VerifyAdmin`.
 3. Here are valid roles in this module: `BountyAdmin`, `ClaimAdmin` and `VerifyAdmin`.
 4. Also, here are some important structs, that you should know:
+   
   + ```solidity
-  struct Bounty {
+    struct Bounty {
         /// @dev Minimum amount of tokens that can be paid out upon fulfillment of the bounty
         uint minimumPayoutAmount;
         /// @dev Maximum amount of tokens that can be paid out upon fulfillment of the bounty
@@ -19,17 +20,21 @@ File: [BountyManager.sol](https://github.com/InverterNetwork/inverter-contracts/
         ///      A Bounty is claimed if a Claim got acknowledged by a Verifier
         uint claimedBy;
     }
-   ```
-  + ```solidity
-  struct Contributor {
+    ```
+  
++ 
+  ```solidity
+     struct Contributor {
         /// @dev The contributor's address.
         address addr;
         /// @dev The amount of tokens the Contributor gets upon claimng the bounty
         uint claimAmount;
     }
    ```
-  + ```solidity
-  struct Claim {
+  
++ 
+   ```solidity
+     struct Claim {
         uint bountyId;
         /// @dev The contributors of the claim
         ///      MUST not be empty
