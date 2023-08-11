@@ -15,6 +15,6 @@
 - [TokenGatedRoleAuthorizer](https://github.com/InverterNetwork/inverter-contracts/wiki/Token-Gated-Role-Authorizer)
 - [RebasingFundingManager](https://github.com/InverterNetwork/inverter-contracts/wiki/Rebasing-Funding-Manager)
 - [BountyManager](https://github.com/InverterNetwork/inverter-contracts/wiki/Bounty-Manager)
-- [RecurringPaymentManager](https://github.com/InverterNetwork/inverter-contracts/wiki/)
+- [RecurringPaymentManager](https://github.com/InverterNetwork/inverter-contracts/wiki/Recurring-Payment-Manager)
 - [StreamingPaymentProcessor](https://github.com/InverterNetwork/inverter-contracts/wiki/)
 - [MetadataManager](https://github.com/InverterNetwork/inverter-contracts/wiki/)
