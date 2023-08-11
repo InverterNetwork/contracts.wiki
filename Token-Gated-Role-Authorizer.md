@@ -1,0 +1,1 @@
+File: [TokenGatedRoleAuthorizer.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/authorizer/TokenGatedRoleAuthorizer.sol)
