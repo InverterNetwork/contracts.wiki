@@ -1,0 +1,1 @@
+File: [MetadataManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/MetadataManager.sol)
