@@ -50,6 +50,6 @@ modifier validClaimId(uint claimId)
 
 Checks if `claimId` already exists.
 
-# View Functions**
+# View Functions
 
 # Write Functions
