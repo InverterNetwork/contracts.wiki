@@ -1,0 +1,1 @@
+File: [RoleAuthorizer.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/authorizer/RoleAuthorizer.sol)
