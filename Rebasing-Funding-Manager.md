@@ -1,0 +1,1 @@
+File: [RebasingFundingManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/fundingManager/RebasingFundingManager.sol)
