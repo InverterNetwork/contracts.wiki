@@ -1,0 +1,1 @@
+File: [StreamingPaymentProcessor.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/paymentProcessor/StreamingPaymentProcessor.sol)
