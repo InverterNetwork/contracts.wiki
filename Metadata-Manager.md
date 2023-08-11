@@ -43,6 +43,12 @@ function getManagerMetadata()
         returns (ManagerMetadata memory)
 ```
 
+Returns the metadata of the manager in the form of `struct ManagerMetadata`.
+
+### Return Data
+
+1. ManagerMetadata: The metadata of the manager in the form of `struct ManagerMetadata`
+
 ## 2. **getOrchestratorMetadata**
 
 ```solidity
@@ -52,6 +58,12 @@ function getOrchestratorMetadata()
         returns (OrchestratorMetadata memory)
 ```
 
+Returns the metadata of the orchestrator in the form of `struct OrchestratorMetadata`.
+
+### Return Data
+
+1. OrchestratorMetadata: The metadata of the orchestrator in the form of `struct OrchestratorMetadata`
+
 ## 3. **getTeamMetadata**
 
 ```solidity
@@ -60,6 +72,12 @@ function getTeamMetadata()
         view
         returns (MemberMetadata[] memory)
 ```
+
+Returns an array of the metadata of the members involved in the project, each in the form of `struct MemberMetadata`.
+
+### Return Data:
+
+1. MemberMetadata[]: Array of the metadata of the members involved in the project, each in the form of `struct MemberMetadata`.
 
 # Write Function(s)
 
@@ -73,12 +91,26 @@ function init(
     ) external override(Module) initializer
 ```
 
+Initializes the `MetadataManager` module itself and then sets the initial values for the `manager`, `orchestrator`, and `team` metadata, that is decoded from the `configData`.
+
+### Parameters
+
+1. IOrchestrator orchestrator_: The Orchestrator instance on which the Metadata Manager will operate.
+2. Metadata metadata: Metadata for the Metadata Manager
+3. bytes configData: Additional data for the initialization of other things in the module
+
 ## 2. **setManagerMetadata**
 
 ```solidity
 function setManagerMetadata(ManagerMetadata calldata managerMetadata_)
         external
 ```
+
+Sets the manager metadata.
+
+### Parameters
+
+1. ManagerMetadata managerMetadata_: New value of the Manager Metadata
 
 ## 3. **setOrchestratorMetadata**
 
@@ -88,9 +120,21 @@ function setOrchestratorMetadata(
     ) public
 ```
 
+Sets the orchestrator metadata
+
+### Parameters:
+
+1. OrchestratorMetadata orchestratorMetadata_: New value of the Orchestrator Metadata
+
 ## 4. **setTeamMetadata**
 
 ```solidity
 function setTeamMetadata(MemberMetadata[] calldata teamMetadata_)
         external
 ```
+
+Sets the team metadata.
+
+### Parameters:
+
+1. MemberMetadata[] teamMetadata_: New value of the Team metadata.
