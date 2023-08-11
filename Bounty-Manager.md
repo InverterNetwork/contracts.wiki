@@ -92,7 +92,7 @@ Checks if `claimId` already exists.
 
 # View Functions
 
-1. **getBountyInformation**
+## 1. **getBountyInformation**
 
 ```solidity
 function getBountyInformation(uint bountyId)
@@ -101,19 +101,45 @@ function getBountyInformation(uint bountyId)
         returns (Bounty memory);
 ```
 
-2. **listBountyIds**
+Returns the Bounty instance with id `id`.
+
+### Parameters
+
+1. uint bountyId: The id of the Bounty to return.
+
+### Return Data
+
+1. Bounty memory: Bounty with id `id`.
+
+## 2. **listBountyIds**
 
 ```solidity
 function listBountyIds() external view returns (uint[] memory);
 ```
 
-3. **isExistingBountyId**
+Returns total list of Bounty IDs. List is in ascending order.
+
+### Return Data
+
+1. uint[] memory: List of Bounty ids.
+
+## 3. **isExistingBountyId**
 
 ```solidity
  function isExistingBountyId(uint bountyId) external view returns (bool);
 ```
 
-4. **getClaimInformation**
+Returns whether Bounty with id `id` exists.
+
+### Parameters
+
+1. uint bountyId: The id of the Bounty to test.
+
+### Return Data
+
+1. bool: True if Claim with id `id` exists, false otherwise.
+
+## 4. **getClaimInformation**
 
 ```solidity
 function getClaimInformation(uint claimId)
@@ -122,19 +148,43 @@ function getClaimInformation(uint claimId)
         returns (Claim memory);
 ```
 
-5. **listClaimIds**
+Returns the Claim instance with id `id`. 
+
+### Parameters
+
+1. uint claimId: The id of the Claim to return.
+
+### Return Data
+
+1. Claim memory: Claim with id `id`.
+
+## 5. **listClaimIds**
 
 ```solidity
 function listClaimIds() external view returns (uint[] memory);
 ```
 
-6. **isExistingClaimId**
+Returns total list of claim IDs. List is in ascending order.
+
+### Return Data
+
+1. uint[] memory: List of Claim ids.
+
+## 6. **isExistingClaimId**
 
 ```solidity
 function isExistingClaimId(uint claimId) external view returns (bool);
 ```
 
-7. **listClaimIdsForContributorAddress**
+Returns whether Claim with id `id` exists.
+
+### Parameters
+1. uint claimId: The id of the Bounty to test.
+
+### Return Data
+1. bool: True if Claim with id `id` exists, false otherwise.
+
+## 7. **listClaimIdsForContributorAddress**
 
 ```solidity
 function listClaimIdsForContributorAddress(address contributorAddrs)
@@ -142,6 +192,16 @@ function listClaimIdsForContributorAddress(address contributorAddrs)
         view
         returns (uint[] memory);
 ```
+
+Returns a list of Claim ids in which contributor Address is used. List is in ascending order. Returns an empty.
+
+### Parameters
+
+1. address contributorAddrs: claim ids are filtered by the contributor address
+
+### Return Data
+
+1. uint[] memory: List of Claim ids.
 
 # Write Functions
 
