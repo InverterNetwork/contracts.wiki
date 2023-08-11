@@ -73,6 +73,10 @@ Getter for the start timestamp of a particular payment order with id = walletId 
 2. address paymentReceiver: PaymentReceiver's address.
 3. uint walletId: Id of the wallet for which start is fetched
 
+### Return Data
+
+1. uint: the start timestamp of a particular payment order
+
 ## 3. **dueToForSpecificWalletId**
 
 ```solidity
@@ -92,6 +96,10 @@ Getter for the vesting dueTo timestamp of a particular payment order with id = w
 2. address paymentReceiver: PaymentReceiver's address.
 3. uint walletId: Id of the wallet for which start is fetched
 
+### Return Data
+
+1. uint: the vesting dueTo timestamp of a particular payment order
+
 ## 4. **releasedForSpecificWalletId**
 
 ```solidity
@@ -109,6 +117,10 @@ Getter for the number of tokens already released for a particular payment order 
 1. address client: address of the payment client
 2. address paymentReceiver: PaymentReceiver's address.
 3. uint walletId: Id of the wallet for which start is fetched
+
+### Return Data
+
+1. uint: number of tokens already released for a particular payment order
 
 ## 5. **vestedAmountForSpecificWalletId**
 
@@ -130,6 +142,10 @@ Calculates the number of tokens that have already vested for a particular paymen
 3. uint timestamp: the time upto which we want the vested amount
 4. uint walletId: Id of the wallet for which start is fetched
 
+### Return Data
+
+1. uint: number of tokens that have already vested
+
 ## 6. **releasableForSpecificWalletId**
 
 ```solidity
@@ -141,13 +157,17 @@ function releasableForSpecificWalletId(
 
 ```
 
-Getter for the amount of releasable tokens for a particular payment order with id = walletId associated with a particular paymentReceiver.
+Getter for the number of releasable tokens for a particular payment order with id = walletId associated with a particular paymentReceiver.
 
 ### Parameters
 
 1. address client: address of the payment client
 2. address paymentReceiver: PaymentReceiver's address.
 3. uint walletId: Id of the wallet for which start is fetched
+
+### Return Data
+
+1. uint: number of releasable tokens for a particular payment order
 
 ## 7. **unclaimable**
 
@@ -159,12 +179,16 @@ function unclaimable(address client, address paymentReceiver)
 
 ```
 
-Getter for the amount of tokens that could not be claimed.
+Getter for the number of tokens that could not be claimed.
 
 ### Parameters
 
 1. address client: address of the payment client
 2. address paymentReceiver: PaymentReceiver's address.
+
+### Return Data: 
+
+1. uint: number of tokens that could not be claimed.
 
 ## 8. **viewAllPaymentOrders**
 
@@ -182,6 +206,10 @@ See all active payment orders for a paymentClient associated with a particular p
 1. address client: address of the payment client
 2. address paymentReceiver: PaymentReceiver's address.
 
+### Return Data:
+
+1. VestingWallet[]: A VestingWallet struct is used to store the payment order for a particular paymentReceiver by a particular payment client. This is an array of all eligible vesting wallets.
+
 # Write Functions
 
 ## 1. **init**
@@ -190,15 +218,28 @@ See all active payment orders for a paymentClient associated with a particular p
 function init(
         IOrchestrator orchestrator_,
         Metadata memory metadata,
-        bytes memor
+        bytes memory
     ) external override(Module) initializer
 ```
+
+Used to initialize the module. Has to be necessarily implemented in all modules.
+
+### Parameters
+
+1. IOrchestrator orchestrator_: Instance of the orchestrator for which this module is being used
+2. Metadata metadata: Metadata about the StreamingPaymentProcessor module
 
 ## 2. **claimAll**
 
 ```solidity
 function claimAll(IERC20PaymentClient client) external;
 ```
+
+Claim everything that the paymentClient owes to the _msgSender till the current timestamp. This function should be callable if the _msgSender is either an activePaymentReceiver or has some unclaimedAmounts
+
+### Parameters
+
+1. IERC20PaymentClient client: The {IERC20PaymentClient} instance to process all claims from _msgSender
 
 ## 3. **claimForSpecificWalletId**
 
@@ -209,6 +250,14 @@ function claimForSpecificWalletId(
         bool retryForUnclaimableAmounts
     ) external;
 ```
+
+Claim the salary uptil block.timestamp from the client for a payment order with id = walletId by _msgSender. If for a specific walletId, the tokens could not be transferred for some reason, it will added to the unclaimableAmounts of the paymentReceiver, and the amount would no longer hold any co-relation with the specific walletId of the paymentReceiver.
+
+### Parameters
+
+1. IERC20PaymentClient client: The {IERC20PaymentClient} instance to process the walletId claim from _msgSender
+2. uint walletId: The ID of the payment order for which claim is being made
+3. bool retryForUnclaimableAmounts: boolean which determines if the function will try to pay the unclaimable amounts from earlier along with the vested salary from the payment order with id = walletId
 
 ## 4. **processPayments**
 
@@ -243,6 +292,12 @@ function removeAllPaymentReceiverPayments(
     ) external;
 ```
 
+Deletes all payments related to a paymentReceiver & leaves unvested tokens in the ERC20PaymentClient. This function calls `_removePayment` which goes through all the payment orders for a `paymentReceiver`. For the payment orders that are completely vested, their details are deleted in the `_claimForSpecificWalletId` function, and for others it is deleted in the _removePayment function only, leaving the unvested tokens as the balance of the paymentClient itself.
+
+### Parameters
+1. IERC20PaymentClient client: The {IERC20PaymentClient} instance from which we will remove the payments
+2. address paymentReceiver: PaymentReceiver's address.
+
 ## 7. **removePaymentForSpecificWalletId**
 
 ```solidity
@@ -253,3 +308,12 @@ function removePaymentForSpecificWalletId(
         bool retryForUnclaimableAmounts
     ) external;
 ```
+
+Deletes a specific payment with id = walletId for a paymentReceiver & leaves unvested tokens in the ERC20PaymentClient. The detail of the wallet that is being removed is either deleted in the _claimForSpecificWalletId or later down in this function itself depending on the timestamp of when this function was called.
+
+### Parameters
+
+1. IERC20PaymentClient client: The {IERC20PaymentClient} instance from which we will remove the payment
+2. address paymentReceiver: address of the paymentReceiver whose payment order is to be removed
+3. uint walletId: The ID of the paymentReceiver's payment order which is to be removed
+4. bool retryForUnclaimableAmounts: boolean that determines whether the function would try to return the unclaimableAmounts along with the vested amounts from the payment order with id = walletId to the paymentReceiver
