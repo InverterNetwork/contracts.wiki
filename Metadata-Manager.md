@@ -31,3 +31,66 @@ File: [MetadataManager.sol](https://github.com/InverterNetwork/inverter-contract
         string url;
     }
     ```
+
+# View Function(s)
+
+## 1. **getManagerMetadata**
+
+```solidity
+function getManagerMetadata()
+        external
+        view
+        returns (ManagerMetadata memory)
+```
+
+## 2. **getOrchestratorMetadata**
+
+```solidity
+function getOrchestratorMetadata()
+        external
+        view
+        returns (OrchestratorMetadata memory)
+```
+
+## 3. **getTeamMetadata**
+
+```solidity
+function getTeamMetadata()
+        external
+        view
+        returns (MemberMetadata[] memory)
+```
+
+# Write Function(s)
+
+## 1. **init**
+
+```solidity
+function init(
+        IOrchestrator orchestrator_,
+        Metadata memory metadata,
+        bytes memory configData
+    ) external override(Module) initializer
+```
+
+## 2. **setManagerMetadata**
+
+```solidity
+function setManagerMetadata(ManagerMetadata calldata managerMetadata_)
+        external
+```
+
+## 3. **setOrchestratorMetadata**
+
+```solidity
+function setOrchestratorMetadata(
+        OrchestratorMetadata calldata orchestratorMetadata_
+    ) public
+```
+
+## 4. **setTeamMetadata**
+
+```solidity
+function setTeamMetadata(MemberMetadata[] calldata teamMetadata_)
+        external
+```
