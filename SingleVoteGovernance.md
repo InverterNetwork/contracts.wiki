@@ -8,17 +8,31 @@ File: [SingleVoteGovernance.sol](https://github.com/InverterNetwork/inverter-con
 4. Each address can vote only once. Votes can not be modified.
 5. The stored action can only be executed after the voting period ends, even if the quorum was reached earlier.
 
-## Modifier(s)
+# Modifier(s)
 
-**1. onlySelf**
+## 1. **onlySelf**
+
+```solidity
+modifier onlySelf()
+```
 
 This modifier ensures that the `msg.sender` is the same as the `SingleVoteGovernor` contract (`address(this)`).
 
-<br>
+## 2. **onlyVoter**
 
-**2. onlyVoter**
+```solidity
+ modifier onlyVoter()
+```
 
 This modifier ensures that the `msg.sender` is an authorised voter (member of the mapping `isVoter`).
+
+## 3. **isValidVoterAddress**
+
+```solidity
+modifier isValidVoterAddress(address voter)
+```
+
+Verifies whether the `voter` address is valid or not. Valid addresses are addresses that ae not `address(0)`, not the singleVoteGovernor contract address and not the orchestrator address.
 
 ## View Function(s)
 
