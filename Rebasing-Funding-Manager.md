@@ -5,6 +5,7 @@ File: [RebasingFundingManager.sol](https://github.com/InverterNetwork/inverter-c
 1. The `RebasingFundingManager` is a `Module` contract that also extends the `ElasticReceiptToken`(Upgradable) contract.
 2. The *Elastic Receipt Token* is a rebase token that continuously syncs the token supply with a supply target.
 3. The downstream contract can mint and burn tokens to addresses with the assumption that the supply target changes precisely by the number of tokens minted/burned.
+4. There exists a supply cap of `100_000_000e18` which ensures that the co-relation between the external `tokens` and internal `bits` remains correct. Post this point, there are no mathematical relationship guarantees.
 
 # Modifiers
 
