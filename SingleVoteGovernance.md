@@ -140,19 +140,19 @@ This function initializes the module and then sets the `quorum`, list of voters 
 
 <br>
 
-**2. setQuorum**
+**2. setThreshold**
 
 ```solidity
-function setQuorum(uint newQuorum) external;
+function setThreshold(uint newThreshold) external;
 ```
 
-This function can only be called by the `SingleVoteGovernance` contract and it sets/updates the `quorum` of the proposal.
+This function can only be called by the `SingleVoteGovernance` contract and it sets/updates the `threshold` of the proposal.
 
 **Parameter(s)**
 
-1. `uint newQuorum` -> The new value of the `quorum`.
+1. `uint newThreshold` -> The new value of the `threshold`.
 
-> NOTE: 0 is a valid quorum value
+> NOTE: 0 is a valid threshold value
 
 <br>
 
