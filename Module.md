@@ -168,13 +168,24 @@ Modules must be trusted by the proposal creator.
 Modules are activated in a proposal during its initialization.
 They can be deactivated by authorized addresses at any time.
 
-## **Initialization**
-
 The contract provides a `__Module_init(proposal)` function for initialization that **MUST** be called during the downstream module contract's `init()` function in order to correctly initialize the storage.
 
 The `init()` function is declared inside the base `Module` contract and, therefore, has to be implemented inside the downstream contract.
+
+Similarly, the `init2()` function is also declared inside the base `Module` contract and can be implemented inside the downstream contracts if that module has a requirement for a late dependency injection.
 
 ## **User Authentication**
 
 Users are authenticated using the proposal's `IAuthenticator` instance.
 This ensures that all access management is handled solely by the proposal.
+
+## **Proposal Callbacks**
+
+The base Module contract (`src/modules/base/Module.sol`) provides a framework for triggering and receiving proposal callbacks (via `call`) and a modifier to authenticate callers via the module's orchestrator using the `IAuthorizer` interface.
+
+A module can trigger a callback from its proposal via the internal `_triggerOrchestratorCallback(bytes memory data)` function.
+The callback is executed via `call` in the module's context.
+
+Per convention, the function name **SHOULD** be prefixed with `__Module_`.
+
+Orchestrator callbacks executed in the module's context **MUST** be authenticated via the `onlyOrchestrator` modifier!
