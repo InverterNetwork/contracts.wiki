@@ -3,8 +3,8 @@ File: [Module.sol](https://github.com/InverterNetwork/inverter-contracts/blob/ma
 # Things to know
 
 1. This contract acts as the base contract for modules.
-2. This contract provides a framework for triggering and receiving proposal callbacks (via `call`)
-3. This contract also provides a modifier to authenticate callers via the module's proposal.
+2. This contract provides a framework for triggering and receiving orchestrator callbacks (via `call`)
+3. This contract also provides a modifier to authenticate callers via the module's orchestrator.
 4. Each module is identified via a unique identifier based on its major version, title, and url given in the metadata.
 5. Modules will automatically be updated in case of minor updates, however they won't be automatically updated in case of major updates
 
@@ -126,14 +126,14 @@ This function returns the module's {IOrchestrator} orchestrator instance.
 ## 1. **init**
 
 ```solidity
-function init( IProposal proposal, Metadata memory metadata, bytes memory configdata) external;
+function init( IOrchestrator orchestrator, Metadata memory metadata, bytes memory configdata) external;
 ```
 
 The module's initializer function. CAN be overriden by downstream contract. MUST call `__Module_init()`.
 
 **Parameter(s)**
 
-1. `IProposal proposal` -> The module's proposal instance.
+1. `IOrchestrator orchestrator` -> The module's orchestrator instance.
 2. `Metadata metadata` -> The module's metadata.
 3. `bytes configdata` -> Variable config data for specific module implementations.
 
@@ -157,18 +157,18 @@ This is a section of the documentation that breaks down the Module documentation
 
 ## **Modules**
 
-Modules are used within the Inverter Network to implement specific business logic that can be added to a proposal during its initialization.
+Modules are used within the Inverter Network to implement specific business logic that can be added to an orchestrator during its initialization.
 
 ## **Trust assumptions**
 
-Modules must be trusted by the proposal creator.
+Modules must be trusted by the orchestrator creator.
 
 ## **Initilization**
 
-Modules are activated in a proposal during its initialization.
+Modules are activated in an orchestrator during its initialization.
 They can be deactivated by authorized addresses at any time.
 
-The contract provides a `__Module_init(proposal)` function for initialization that **MUST** be called during the downstream module contract's `init()` function in order to correctly initialize the storage.
+The contract provides a `__Module_init(orchestrator)` function for initialization that **MUST** be called during the downstream module contract's `init()` function in order to correctly initialize the storage.
 
 The `init()` function is declared inside the base `Module` contract and, therefore, has to be implemented inside the downstream contract.
 
@@ -176,14 +176,14 @@ Similarly, the `init2()` function is also declared inside the base `Module` cont
 
 ## **User Authentication**
 
-Users are authenticated using the proposal's `IAuthenticator` instance.
-This ensures that all access management is handled solely by the proposal.
+Users are authenticated using the orchestrator's `IAuthenticator` instance.
+This ensures that all access management is handled solely by the orchestrator.
 
-## **Proposal Callbacks**
+## **Orchestrator Callbacks**
 
-The base Module contract (`src/modules/base/Module.sol`) provides a framework for triggering and receiving proposal callbacks (via `call`) and a modifier to authenticate callers via the module's orchestrator using the `IAuthorizer` interface.
+The base Module contract (`src/modules/base/Module.sol`) provides a framework for triggering and receiving orchestrator callbacks (via `call`) and a modifier to authenticate callers via the module's orchestrator using the `IAuthorizer` interface.
 
-A module can trigger a callback from its proposal via the internal `_triggerOrchestratorCallback(bytes memory data)` function.
+A module can trigger a callback from its orchestrator via the internal `_triggerOrchestratorCallback(bytes memory data)` function.
 The callback is executed via `call` in the module's context.
 
 Per convention, the function name **SHOULD** be prefixed with `__Module_`.
