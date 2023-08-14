@@ -1,6 +1,6 @@
 File: [MilestoneManager.sol](https://github.com/InverterNetwork/inverter-contracts/blob/main/src/modules/logicModule/MilestoneManager.sol)
 
-## Things to know
+# Things to know
 
 1. This is a module to manage milestones for an orchestrator.
 2. A milestone can exist in 4 different states:
@@ -19,57 +19,59 @@ File: [MilestoneManager.sol](https://github.com/InverterNetwork/inverter-contrac
      After a milestone was submitted, it can be marked as completed.
      This marks the end of the milestone.
 
-## Modifier(s)
+# Modifier(s)
 
-**1. onlyContributor**
+## 1. **onlyContributor**
+
+```solidity
+modifier onlyContributorOf(uint milestoneId)
+```
 
 Modifier to ensure that the `msg.sender` is a valid contributor or not.
 
-<br>
+## 2. **validDuration**
 
-**2. validDuration(uint duration)**
+```solidity
+modifier validDuration(uint duration)
+```
 
 Modifier to ensure that the duration is non-zero.
 
-<br>
+## 3. **vaidMilestonePositionShift**
 
-**3. validBudget(uint budget)**
+```solidity
+modifier validMilestonePositionShift(uint id, uint idToPositionAfter)
+```
 
-This is a skeleton modifier and does not implement any checks. Added for ease of implementation for future contraints regarding the budget field.
+Modifier to ensure that the position of the milestone (id) is valid after shifting its position to the new place in the linked list.
 
-<br>
+## 4. **validSubmissionData**
 
-**4. validTitle(string memory title\_)**
+```solidity
+modifier validSubmissionData(bytes calldata submissionData)
+```
 
-Modifier to ensure that the `title_` string is non-empty.
+Modifier to ensure that the `submissionData` is not empty.
 
-<br>
+## 5. **validId**
 
-**5. validDetails(string memory details)**
+```solidity
+modifier validId(uint milestoneId)
+```
 
-Modifier to ensure that the `details` string is non-empty.
+Modifier to ensure that the `milestoneId` is not an existing milestone id.
 
-<br>
+## 6. **validContributors**
 
-**6. validSubmissionData(bytes calldata submissionData)**
+```solidity
+modifier validContributors(Contributor[] calldata contribs)
+```
 
-Modifier to ensure that the `submissionData` is non-empty
+Modifier to ensure that the list of `Contributor` is not empty, has valid addresses, has valid salaries, are not duplicated and the sum of the salary percentages add up to the `SALARY_PRECISION`.
 
-<br>
+# View Function(s)
 
-**7. validId(uint id)**
-
-Modifier to ensure that the given `id` is valid and not already taken up.
-
-<br>
-
-**8. onlyConsecutiveMilestones(uint prevId, uint id)**
-
-Modifier to ensure provided IDs are of consecutive milestones in the list of milestones
-
-## View Function(s)
-
-**1. getMilestoneInformation**
+## 1. **getMilestoneInformation**
 
 ```solidity
 function getMilestoneInformation(uint id) external view returns (Milestone memory);
@@ -173,6 +175,26 @@ This function should ideally be called from the front-end or from any off-chain 
 **Return Data**
 
 1. The id of the previous milestone.
+
+## 8. **isContributor**
+
+```solidity
+function isContributor(uint milestoneId, address who)
+        public
+        view
+        returns (bool)
+```
+
+Returns whether an address is a contributor in one specific milestone.
+
+### Parameters
+
+1. uint milestoneId: ID of the milestone for which `who` is being queried
+2. address who: Address of the contributor
+
+### Return Data
+
+bool: True if the address is a contributor, false otherwise.
 
 ## Write Function(s)
 
