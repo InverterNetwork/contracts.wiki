@@ -6,20 +6,49 @@ File: [Module.sol](https://github.com/InverterNetwork/inverter-contracts/blob/ma
 2. This contract provides a framework for triggering and receiving proposal callbacks (via `call`)
 3. This contract also provides a modifier to authenticate callers via the module's proposal.
 4. Each module is identified via a unique identifier based on its major version, title, and url given in the metadata.
-5. Modules will automatically be updated incase of minor updates, however they won't be automatically updated in case of major updates
+5. Modules will automatically be updated in case of minor updates, however they won't be automatically updated in case of major updates
 
-## Modifier(s)
+# Modifier(s)
 
-**1. onlyAuthorized**
+## 1. **onlyAuthorized**
 
-Modifier to guarantee function is only callable by addresses authorized via Proposal.
-`onlyAuthorized` functions SHOULD only be used to trigger callbacks from the proposal via the `_triggerProposalCallback()` function.
+```solidity
+modifier onlyAuthorized()
+```
 
-<br>
+Modifier to guarantee function is only callable by addresses authorized via Orchestrator.
 
-**2. onlyProposal**
+## 2. **onlyOrchestrator**
 
-Modifier to guarantee function is only callable by the proposal. `onlyProposal` functions MUST only access the module's storage, i.e. `__Module_` variables. Advised to use function prefix `__Module_`
+```solidity
+modifier onlyOrchestrator() 
+```
+
+Modifier to guarantee function is only callable by the orchestrator. `onlyOrchestrator` functions MUST only access the module's storage, i.e. `__Module_` variables. Advised to use function prefix `__Module_`
+
+## 3. **onlyAuthorizedOrManager()**
+
+```solidity
+modifier onlyAuthorizedOrManager()
+```
+
+Modifier to guarantee function is only callable either by addresses authorized via Orchestrator or the Orchestrator's manager.
+
+## 4. **initializer2**
+
+```solidity
+modifier initializer2()
+```
+
+Same functioning as the OpenZeppelin initializer, which is to prevent re-initialization of `init` functions, but for the `init2` function.
+
+## 5. **validDependencyData**
+
+```solidity
+modifier validDependencyData(bytes memory dependencyData)
+```
+
+Modifier to ensure that the `dependencyData` passed is valid or not. This simply checks whether the first decoded element from the `dependencyData` is a boolean or not and then whether it is true or not.
 
 ## View Function(s)
 
