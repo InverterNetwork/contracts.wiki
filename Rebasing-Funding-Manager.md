@@ -42,11 +42,13 @@ function init(
     ) external override(Module)
 ```
 
+The function used to initialize the Rebasing Funding Manager.
+
 ### Parameters
 
-1. IOrchestrator orchestrator_:
-2. Metadata metadata:
-3. bytes configData:
+1. IOrchestrator orchestrator_: {IOrchestrator} instance of the orchestrator that uses this rebasing funding manager.
+2. Metadata metadata: Metadata about the RebasingFundingManager module
+3. bytes configData: Custom data that is useful for the initialization of this module.
 
 ## 2. **deposit**
 
@@ -54,9 +56,11 @@ function init(
 function deposit(uint amount) external;
 ```
 
+This function is used to deposit `amount` number of the orchestrator tokens into the `Rebasing Funding Manager` by the `_msgSender()`. An equivalent amount of internal **bits** are allocated to `_msgSender()`.
+
 ### Parameters
 
-1. uint amount:
+1. uint amount: The amount of tokens to deposit
 
 ## 3. **depositFor**
 
@@ -64,10 +68,12 @@ function deposit(uint amount) external;
 function depositFor(address to, uint amount) external;
 ```
 
+This function is used to deposit `amount` number of the orchestrator tokens into the `Rebasing Funding Manager` on behalf of address `to`. An equivalent amount of internal **bits** are allocated to address `to`.
+
 ### Parameters
 
-1. address to:
-2. uint amount:
+1. address to: The address to which the tokens need to be deposited
+2. uint amount: The amount of tokens to deposit
 
 ## 4. **withdraw**
 
@@ -75,9 +81,11 @@ function depositFor(address to, uint amount) external;
 function withdraw(uint amount) external;
 ```
 
+This function burns internal **bits** equivalent to `amount` and transfers the (adjusted) `amount` of external tokens to the `_msgSender()`.
+
 ### Parameters:
 
-1. uint amount:
+1. uint amount: The number of tokens that need to be withdrawn
 
 ## 5. **withdrawTo**
 
@@ -85,10 +93,12 @@ function withdraw(uint amount) external;
 function withdrawTo(address to, uint amount) external;
 ```
 
+This function burns internal **bits** equivalent to `amount` and transfers the (adjusted) `amount` of external tokens to the address `to`.
+
 ### Parameters:
 
-1. address to:
-2. uint amount:
+1. address to: Address to which the tokens are withdrawn to
+2. uint amount: Number of tokens that need to be withdrawn
 
 ## 6. **transferOrchestratorToken**
 
@@ -96,7 +106,9 @@ function withdrawTo(address to, uint amount) external;
 function transferOrchestratorToken(address to, uint amount) external;
 ```
 
+Transfer `amount` number of orchestrator tokens to the address `to`. This function is only callable by the orchestrator contract.
+
 ### Parameters
 
-1. address to:
-2. uint amount:
+1. address to: The address to which tokens will be transferred
+2. uint amount: The number of tokens to be transferred
