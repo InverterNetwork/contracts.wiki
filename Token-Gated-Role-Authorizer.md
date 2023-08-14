@@ -2,6 +2,9 @@ File: [TokenGatedRoleAuthorizer.sol](https://github.com/InverterNetwork/inverter
 
 # Things to know
 
+1. This Module expands on the RoleAuthorizer by adding the possibility to set a role as "Token-Gated"
+2. Instead of whitelisting a user address, the whitelisted addresses will correspond to a token address, and on authorization the contract will check on ownership of one of the specified tokens.
+
 # Modifiers
 
 ## 1. **onlyEmptyRole**
@@ -10,17 +13,24 @@ File: [TokenGatedRoleAuthorizer.sol](https://github.com/InverterNetwork/inverter
 modifier onlyEmptyRole(bytes32 roleId)
 ```
 
+Checks that the role is empty or not.
+
 ## 2. **onlyTokenGated**
 
 ```solidity
 modifier onlyTokenGated(bytes32 roleId)
 ```
 
+Checks whether the given `roleId` is token gated or not.
+
 ## 3. **validThreshold**
 
 ```solidity
 modifier validThreshold(uint threshold)
 ```
+
+Checks that the threshold is non-zero. Since base ERC721 does not have a total/max supply, we can only enforce that the value should be non-zero.
+
 
 # View Functions
 
@@ -42,12 +52,12 @@ Returns if an address is authorized to perform a specific action.
  function hasTokenRole(bytes32 role, address who) external returns (bool);
 ```
 
+Checks if an account qualifies for a token-gated role.
+
 ### Parameters
 
 1. bytes32 role: The role to be checked
 2. address who: The account to be checked
-
-Checks if an account qualifies for a token-gated role.
 
 ## 3. **getThresholdValue**
 
