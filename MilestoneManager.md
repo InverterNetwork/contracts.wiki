@@ -2,17 +2,17 @@ File: [MilestoneManager.sol](https://github.com/InverterNetwork/inverter-contrac
 
 ## Things to know
 
-1. This is a module to manage milestones for a proposal.
+1. This is a module to manage milestones for an orchestrator.
 2. A milestone can exist in 4 different states:
    - `added`:
      The milestone got added to the contract.
    - `active`:
      When a milestone is started, it initiates payment orders to pay
-     the proposal's contributors.
+     the orchestrator's contributors.
      A milestone is active, until either its duration is over or it's
      marked as completed.
    - `submitted`:
-     A proposal contributor marks a milestone as submitted by
+     An orchestrator contributor marks a milestone as submitted by
      submitting non-empty data that can be interpreted and evaluated
      by off-chain systems.
    - `completed`:
@@ -210,15 +210,13 @@ This function removes a milestone. Only callable by authorized addresses and rev
 `uint prevId` -> The previous milestone's id in the milestone list
 `uint id` -> The milestone's id to remove.
 
-<br>
-
-**3. startNextMilestone**
+## 3. **startNextMilestone**
 
 ```solidity
 function startNextMilestone() external;
 ```
 
-The function starts the next milestones and creates the payment orders to pay contributors. It reverts if next milestone is not activatable or proposal's contributor list is empty or in case the token amount to pay the contributors can not be fetched from the proposal. Only callable by authorized addresses.
+The function starts the next milestones and creates the payment orders to pay contributors. It reverts if next milestone is not activatable or orchestrator's contributor list is empty or in case the token amount to pay the contributors can not be fetched from the orchestrator. Only callable by authorized addresses.
 
 <br>
 
