@@ -25,11 +25,13 @@ This modifier checks if the given address is valid or not. The definition of val
 function token() public view returns (IERC20)
 ```
 
-Returns the ERC20 token being used as the orchestrator token. This token will be used for the funding in the entire workflow managed by the particular orchestrator.
+1. IERC20: 
+
+This token will be used for the funding in the entire workflow managed by a particular orchestrator.
 
 ### Return Data
 
-1. IERC20: {IERC20} Instance of the token being used as the orchestrator token.
+1. IERC20: {IERC20} IERC20 instance of the token used for payments and funding across the workflow.
 
 # Write Functions
 
