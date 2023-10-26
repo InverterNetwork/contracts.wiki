@@ -66,19 +66,7 @@ Returns the address of the owner of the orchestrator.
 
 1. address: Address of the owner of the Orchestrator.
 
-## 4. **token**
-
-```solidity
-function token() external view returns (IERC20);
-```
-
-The orchestrator's {IERC20} token accepted for fundings and used for payments.
-
-### Return Data
-
-1. IERC20: IERC20 instance of the token used for payments and funding across the orchestrator.
-
-## 5. **orchestratorId**
+## 4. **orchestratorId**
 
 ```solidity
 function orchestratorId() external view returns (unit);
@@ -90,7 +78,7 @@ Returns the orchestrator's id. This is a unique id set by the {OrchestratorFacto
 
 1. uint: ID of the current orchestrator contract.
 
-## 6. **fundingManger**
+## 5. **fundingManger**
 
 ```solidity
 function fundingManager() external view returns (IFundingManager);
@@ -102,7 +90,7 @@ The {IFundingManager} implementation used to hold and distribute funds.
 
 1. IFundingManger: IFundingManger instance of the orchestrator's funding manager.
 
-## 7. **authorizer**
+## 6. **authorizer**
 
 ```solidity
 function authorizer() external view returns (IAuthorizer);
@@ -114,7 +102,7 @@ The {IAuthorizer} implementation used to authorize addresses.
 
 1. IAuthorizer: IAuthorizer instance of the orchestrator's authorizer.
 
-## 8. **paymentProcessor**
+## 7. **paymentProcessor**
 
 ```solidity
 function paymentProcessor() external view returns (IPaymentProcessor);
@@ -126,7 +114,7 @@ The {IPaymentProcessor} implementation used to process module payments.
 
 1. IPaymentProcessor: IPaymentProcessor instance of the orchestrator's payment processor.
 
-## 9. **findModuleAddressInOrchestrator**
+## 8. **findModuleAddressInOrchestrator**
 
 ```solidity
 function findModuleAddressInOrchestrator(string calldata moduleName)
@@ -145,7 +133,7 @@ Finds the address of a given module using it's name in an orchestrator. If not f
 
 1. address: address of the module passed to the function. 
 
-## 10. **verifyAddressIsPaymentProcessor**
+## 9. **verifyAddressIsPaymentProcessor**
 
 ```solidity
 function verifyAddressIsPaymentProcessor(address paymentProcessorAddress)
@@ -164,7 +152,7 @@ Verify whether the given address is a payment processor. This is done by typecas
 
 1. bool: bool that determines whether the address passed to the function was a paymentProcessor or not.
 
-## 11. **verifyAddressIsRecurringPaymentManager**
+## 10. **verifyAddressIsRecurringPaymentManager**
 
 ```solidity
 function verifyAddressIsRecurringPaymentManager(
@@ -182,7 +170,7 @@ Verify whether the given address is the recurring payment manager. This is done 
 
 1. bool: bool that determines whether the address passed to the function was a recurringPaymentManager or not.
 
-## 12. **verifyAddressIsMilestoneManager**
+## 11. **verifyAddressIsMilestoneManager**
 
 ```solidity
 function verifyAddressIsMilestoneManager(address milestoneManagerAddress)
@@ -202,7 +190,7 @@ Verify whether the given address is the milestone manager module. This is done b
 1. bool: bool that determines whether the address passed to the function was a milestoneManager or not.
 
 
-## 13. **verifyAddressIsFundingManager**
+## 12. **verifyAddressIsFundingManager**
 
 ```solidity
 function verifyAddressIsFundingManager(address fundingManagerAddress)
@@ -222,7 +210,7 @@ Verify whether the given address is a funding manager. This is done by typecasti
 1. bool: bool that determines whether the address passed to the function was a fundingManager or not. 
 
 
-## 14. **verifyAddressIsAuthorizerModule**
+## 13. **verifyAddressIsAuthorizerModule**
 
 ```solidity
 function verifyAddressIsAuthorizerModule(address authModule)
